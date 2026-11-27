@@ -1,0 +1,3391 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src 'self' data:; connect-src data: blob:; worker-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>سیستم پرسش و پاسخ | سوالات شرطی و مدیریت پیشرفته</title>
+  <style>
+    /* Locally hosted fonts: place both TTF files inside the /fonts folder. */
+    @font-face {
+      font-family: "Mikhak";
+      src: url("./fonts/Mikhak-Regular.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Mikhak";
+      src: url("./fonts/Mikhak-Bold.ttf") format("truetype");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg1: #0f172a;
+      --bg2: #111827;
+      --card-bg: rgba(15, 23, 42, 0.55);
+      --card-border: rgba(255, 255, 255, 0.2);
+      --text: #f8fafc;
+      --text-light: #cbd5e1;
+      --accent: #f59e0b;
+      --accent2: #8b5cf6;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --input-bg: rgba(255, 255, 255, 0.1);
+      --input-border: rgba(255, 255, 255, 0.25);
+      --blur-amount: 12px;
+    }
+    
+    body.theme-deepnavy { --bg1: #0a0c1a; --bg2: #0f1225; --card-bg: rgba(10, 12, 26, 0.6); --accent: #3b82f6; --accent2: #60a5fa; }
+    body.theme-magicpurple { --bg1: #1a0a2e; --bg2: #2d1b4a; --card-bg: rgba(26, 10, 46, 0.6); --accent: #a855f7; --accent2: #c084fc; }
+    body.theme-royalemerald { --bg1: #0a1f12; --bg2: #0e2e1a; --card-bg: rgba(10, 31, 18, 0.6); --accent: #10b981; --accent2: #34d399; }
+    body.theme-sunsetorange { --bg1: #2a1a0a; --bg2: #3d2a15; --card-bg: rgba(42, 26, 10, 0.6); --accent: #f97316; --accent2: #fb923c; }
+    body.theme-flamingopink { --bg1: #2a0a1e; --bg2: #3d122d; --card-bg: rgba(42, 10, 30, 0.6); --accent: #ec4899; --accent2: #f472b6; }
+    body.theme-iceblue { --bg1: #0a2a3a; --bg2: #0f3a4a; --card-bg: rgba(10, 42, 58, 0.6); --accent: #06b6d4; --accent2: #22d3ee; }
+    body.theme-militaryolive { --bg1: #1a241a; --bg2: #253525; --card-bg: rgba(26, 36, 26, 0.6); --accent: #84cc16; --accent2: #a3e635; }
+    body.theme-galaxywine { --bg1: #1f0a2a; --bg2: #2d1238; --card-bg: rgba(31, 10, 42, 0.6); --accent: #d946ef; --accent2: #e879f9; }
+    body.theme-desertgold { --bg1: #2a1f0a; --bg2: #3d2e15; --card-bg: rgba(42, 31, 10, 0.6); --accent: #f59e0b; --accent2: #fbbf24; }
+    body.theme-seaturquoise { --bg1: #0a2225; --bg2: #0e3235; --card-bg: rgba(10, 34, 37, 0.6); --accent: #14b8a6; --accent2: #2dd4bf; }
+    body.theme-pinkmist { --bg1: #fdf2f8; --bg2: #fce7f3; --card-bg: rgba(253, 242, 248, 0.7); --card-border: rgba(0, 0, 0, 0.12); --text: #831843; --text-light: #9d174d; --accent: #db2777; --accent2: #ec4899; --input-bg: rgba(0, 0, 0, 0.06); --input-border: rgba(0, 0, 0, 0.2); }
+    body.theme-springbreeze { --bg1: #ecfdf5; --bg2: #d1fae5; --card-bg: rgba(236, 253, 245, 0.7); --card-border: rgba(0, 0, 0, 0.12); --text: #064e3b; --text-light: #047857; --accent: #059669; --accent2: #10b981; --input-bg: rgba(0, 0, 0, 0.06); --input-border: rgba(0, 0, 0, 0.2); }
+    body.theme-skyblue { --bg1: #f0f9ff; --bg2: #e0f2fe; --card-bg: rgba(240, 249, 255, 0.7); --card-border: rgba(0, 0, 0, 0.12); --text: #0c4a6e; --text-light: #0369a1; --accent: #0284c7; --accent2: #0ea5e9; --input-bg: rgba(0, 0, 0, 0.06); --input-border: rgba(0, 0, 0, 0.2); }
+    body.theme-ripepeach { --bg1: #fff7ed; --bg2: #ffedd5; --card-bg: rgba(255, 247, 237, 0.7); --card-border: rgba(0, 0, 0, 0.12); --text: #7c2d12; --text-light: #9a3412; --accent: #ea580c; --accent2: #f97316; --input-bg: rgba(0, 0, 0, 0.06); --input-border: rgba(0, 0, 0, 0.2); }
+    body.theme-gentlelavender { --bg1: #faf5ff; --bg2: #f3e8ff; --card-bg: rgba(250, 245, 255, 0.7); --card-border: rgba(0, 0, 0, 0.12); --text: #4c1d95; --text-light: #5b21b6; --accent: #7c3aed; --accent2: #8b5cf6; --input-bg: rgba(0, 0, 0, 0.06); --input-border: rgba(0, 0, 0, 0.2); }
+    body.theme-coolmint { --bg1: #ecfdf5; --bg2: #d1fae5; --card-bg: rgba(236, 253, 245, 0.7); --card-border: rgba(0, 0, 0, 0.12); --text: #064e3b; --text-light: #047857; --accent: #10b981; --accent2: #34d399; --input-bg: rgba(0, 0, 0, 0.06); --input-border: rgba(0, 0, 0, 0.2); }
+    body.theme-warmcaramel { --bg1: #fef9e8; --bg2: #fdf2df; --card-bg: rgba(254, 249, 232, 0.7); --card-border: rgba(0, 0, 0, 0.12); --text: #5d3a1a; --text-light: #7c4a2a; --accent: #d97706; --accent2: #f59e0b; --input-bg: rgba(0, 0, 0, 0.06); --input-border: rgba(0, 0, 0, 0.2); }
+    body.theme-freshcoral { --bg1: #fff0ed; --bg2: #ffe4e0; --card-bg: rgba(255, 240, 237, 0.7); --card-border: rgba(0, 0, 0, 0.12); --text: #881337; --text-light: #9f1239; --accent: #e11d48; --accent2: #f43f5e; --input-bg: rgba(0, 0, 0, 0.06); --input-border: rgba(0, 0, 0, 0.2); }
+    body.theme-lemonyellow { --bg1: #fefce8; --bg2: #fef9c3; --card-bg: rgba(254, 252, 232, 0.7); --card-border: rgba(0, 0, 0, 0.12); --text: #713f12; --text-light: #854d0e; --accent: #eab308; --accent2: #facc15; --input-bg: rgba(0, 0, 0, 0.06); --input-border: rgba(0, 0, 0, 0.2); }
+    body.theme-cloudylilac { --bg1: #f3e8ff; --bg2: #e9d5ff; --card-bg: rgba(243, 232, 255, 0.7); --card-border: rgba(0, 0, 0, 0.12); --text: #3b0764; --text-light: #581c87; --accent: #9333ea; --accent2: #a855f7; --input-bg: rgba(0, 0, 0, 0.06); --input-border: rgba(0, 0, 0, 0.2); }
+
+    * { box-sizing: border-box; font-family: "Mikhak", Tahoma, Arial, sans-serif; }
+    body { margin: 0; min-height: 100vh; background: radial-gradient(circle at top, var(--accent2), transparent 35%), radial-gradient(circle at bottom left, var(--accent), transparent 30%), linear-gradient(135deg, var(--bg1), var(--bg2)); color: var(--text); padding: 32px 24px; }
+    .container { max-width: 1400px; margin: 0 auto; }
+    
+    .hero, .card { background: var(--card-bg); backdrop-filter: blur(var(--blur-amount)); -webkit-backdrop-filter: blur(var(--blur-amount)); border: 1px solid var(--card-border); border-radius: 38px; padding: 28px 32px; margin-bottom: 28px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1); }
+    
+    h1 { margin: 0 0 14px; font-size: 2.4rem; background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .section-title { font-size: 1.25rem; font-weight: bold; color: var(--accent); margin-bottom: 20px; border-right: 4px solid var(--accent); padding-right: 16px; }
+    .subsection-title { font-size: 1rem; font-weight: bold; color: var(--text-light); margin: 16px 0 12px 0; }
+    .flex-row { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+    .flex-col { display: flex; flex-direction: column; gap: 12px; }
+    .options-group { display: flex; gap: 28px; flex-wrap: wrap; background: rgba(0, 0, 0, 0.15); padding: 16px 22px; border-radius: 28px; margin: 10px 0; backdrop-filter: blur(4px); }
+    .option-item { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .option-item input { width: 18px; height: 18px; cursor: pointer; margin: 0; accent-color: var(--accent); }
+    input, button, textarea, select { font: inherit; border-radius: 28px; border: none; outline: none; background: var(--input-bg); color: var(--text); border: 1px solid var(--input-border); padding: 12px 18px; }
+    input::placeholder, textarea::placeholder { color: var(--text-light); opacity: 0.7; }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 12px rgba(245,158,11,0.2); }
+    button { cursor: pointer; font-weight: 700; transition: 0.25s; }
+    button:hover { transform: translateY(-2px); filter: brightness(1.05); }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #111827; border: none; }
+    .btn-secondary { background: linear-gradient(135deg, #38bdf8, var(--accent2)); color: white; }
+    .btn-dark { background: rgba(0, 0, 0, 0.3); backdrop-filter: blur(4px); border: 1px solid var(--card-border); color: var(--text); }
+    .btn-success { background: #22c55e; color: #111827; }
+    .btn-danger { background: #dc2626; color: white; }
+    .btn-warning { background: #f59e0b; color: #111827; }
+    .btn-pdf { background: #dc2626; color: white; }
+    .btn-pdf:hover { background: #b91c1c; }
+    .btn-excel { background: #217346; color: white; }
+    .btn-excel:hover { background: #1a5c38; }
+    .badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: rgba(245,158,11,0.2); backdrop-filter: blur(4px); border: 1px solid rgba(245,158,11,0.35); color: var(--accent); font-weight: 700; font-size: 0.8rem; }
+    .theme-selector { position: fixed; top: 20px; left: 20px; z-index: 100; background: var(--card-bg); backdrop-filter: blur(var(--blur-amount)); border: 1px solid var(--card-border); border-radius: 60px; padding: 6px 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    .theme-selector select { background: transparent; border: none; color: var(--text); font-weight: bold; outline: none; cursor: pointer; font-size: 0.8rem; padding: 6px; }
+    .theme-selector select option { background: var(--bg2); color: var(--text); }
+    .question-item { background: rgba(0, 0, 0, 0.15); backdrop-filter: blur(4px); border-radius: 28px; padding: 20px; margin-bottom: 18px; border: 1px solid var(--card-border); }
+    .question-item.hidden-question { display: none; }
+    .preview-img { max-width: 200px; max-height: 150px; border-radius: 20px; margin-top: 10px; object-fit: cover; }
+    .drop-zone { border: 2px dashed var(--accent); border-radius: 28px; padding: 20px; text-align: center; cursor: pointer; margin-top: 12px; background: rgba(0, 0, 0, 0.1); backdrop-filter: blur(4px); }
+    .toast { position: fixed; bottom: 30px; right: 30px; background: var(--card-bg); backdrop-filter: blur(20px); border: 1px solid var(--accent); border-radius: 60px; padding: 14px 28px; z-index: 1000; animation: slideIn 0.3s ease, fadeOut 0.5s ease 2.5s forwards; font-weight: bold; }
+    @keyframes slideIn { from { transform: translateX(100px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+    @keyframes fadeOut { to { opacity: 0; visibility: hidden; } }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 12px 10px; text-align: right; border-bottom: 1px solid var(--card-border); }
+    th { color: var(--accent); }
+    .user-accordion { background: rgba(0, 0, 0, 0.2); border-radius: 28px; margin-bottom: 12px; overflow: hidden; border: 1px solid var(--card-border); }
+    .user-accordion-header { padding: 16px 20px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: all 0.2s ease; }
+    .user-accordion-header:hover { background: rgba(0, 0, 0, 0.15); }
+    .user-accordion-header.active { background: rgba(245, 158, 11, 0.15); border-bottom: 1px solid var(--accent); }
+    .green-dot { display: inline-block; width: 12px; height: 12px; background-color: var(--success); border-radius: 50%; margin-left: 8px; box-shadow: 0 0 6px var(--success); animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0% { opacity: 0.5; transform: scale(0.8); } 100% { opacity: 1; transform: scale(1.2); } }
+    .user-answers-content { display: none; padding: 20px; background: rgba(0, 0, 0, 0.15); border-top: 1px solid var(--card-border); }
+    .user-answers-content.show { display: block; }
+    .submission-group { background: rgba(0, 0, 0, 0.2); border-radius: 24px; padding: 16px; margin-bottom: 16px; border-right: 3px solid var(--accent); }
+    .answer-item { background: rgba(0, 0, 0, 0.2); border-radius: 20px; padding: 12px; margin-bottom: 10px; }
+    .modal-overlay { position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); z-index: 1000; display: flex; align-items: center; justify-content: center; }
+    .edit-modal { max-width: 750px; width: 90%; max-height: 85vh; overflow-y: auto; background: var(--card-bg); backdrop-filter: blur(20px); border-radius: 38px; padding: 30px; border: 2px solid var(--accent); }
+    .option-editor-row { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; background: rgba(0,0,0,0.2); padding: 8px 12px; border-radius: 40px; }
+    .pagination-bar { display: flex; justify-content: center; gap: 15px; margin-top: 25px; align-items: center; }
+    .search-card { background: rgba(0, 0, 0, 0.1); border-radius: 28px; padding: 16px; margin-bottom: 12px; border: 1px solid var(--card-border); }
+    textarea { resize: none; }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      10%, 30%, 50%, 70%, 90% { transform: translateX(-6px); }
+      20%, 40%, 60%, 80% { transform: translateX(6px); }
+    }
+    @keyframes glow {
+      from { box-shadow: 0 0 8px rgba(239, 68, 68, 0.6); }
+      to { box-shadow: 0 0 20px rgba(239, 68, 68, 0.9); }
+    }
+    .missing-required {
+      animation: shake 0.5s ease-in-out, glow 0.8s ease-in-out infinite alternate;
+      border-color: #ef4444 !important;
+    }
+
+    #questionsUserContainer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+    #questionsUserContainer .question-item {
+      width: 100%;
+      max-width: 800px;
+      transition: all 0.3s ease;
+      border: 1px solid var(--card-border);
+      margin-bottom: 24px;
+    }
+    #questionsUserContainer .question-item:hover {
+      transform: scale(1.02);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+      border-color: var(--accent);
+    }
+    #questionsUserContainer .user-text,
+    #questionsUserContainer .user-date,
+    #questionsUserContainer .user-image-zone {
+      width: 100%;
+      box-sizing: border-box;
+      margin-top: 14px;
+      border-radius: 28px;
+    }
+    #questionsUserContainer .user-image-zone {
+      border: 2px dashed var(--accent);
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      background: rgba(0,0,0,0.08);
+      transition: 0.2s;
+    }
+    #questionsUserContainer .user-image-zone:hover {
+      background: rgba(0,0,0,0.15);
+      border-color: var(--accent2);
+    }
+    #questionsUserContainer .option-item {
+      transition: 0.2s;
+      padding: 4px 0;
+    }
+    #questionsUserContainer .option-item:hover {
+      color: var(--accent);
+    }
+
+    /* ===== صفحه لودینگ ===== */
+    .loading-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 30% 20%, var(--accent2), transparent 40%), 
+                  radial-gradient(circle at 70% 80%, var(--accent), transparent 35%),
+                  linear-gradient(135deg, var(--bg1), var(--bg2));
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.6s ease;
+      overflow: hidden;
+    }
+    
+    .loading-overlay::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(6px);
+      z-index: 0;
+    }
+    
+    .loading-bubbles {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.05);
+      animation: floatBubble linear infinite;
+      will-change: transform;
+    }
+    
+    @keyframes floatBubble {
+      0% {
+        transform: translateY(100vh) scale(0.5) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.6;
+      }
+      90% {
+        opacity: 0.6;
+      }
+      100% {
+        transform: translateY(-20vh) scale(1.2) rotate(360deg);
+        opacity: 0;
+      }
+    }
+    
+    .loading-content {
+      text-align: center;
+      z-index: 2;
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      padding: 50px 70px;
+      border-radius: 80px;
+      border: 1px solid var(--card-border);
+      box-shadow: 0 40px 80px rgba(0,0,0,0.5);
+      animation: fadeScale 0.8s ease;
+      position: relative;
+      min-width: 320px;
+    }
+    
+    .loading-content::after {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      right: -2px;
+      bottom: -2px;
+      border-radius: 82px;
+      background: linear-gradient(135deg, var(--accent), transparent 40%, transparent 60%, var(--accent2));
+      z-index: -1;
+      opacity: 0.25;
+      animation: borderGlow 3s ease-in-out infinite alternate;
+    }
+    
+    @keyframes borderGlow {
+      0% { opacity: 0.15; }
+      100% { opacity: 0.4; }
+    }
+    
+    @keyframes fadeScale {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    
+    .loading-icon {
+      font-size: 4.5rem;
+      margin-bottom: 10px;
+      display: block;
+      animation: pulseIcon 2s ease-in-out infinite;
+    }
+    
+    @keyframes pulseIcon {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.1) rotate(-5deg); }
+    }
+    
+    .loading-text {
+      font-size: 3.2rem;
+      font-weight: 900;
+      letter-spacing: 4px;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmerText 2.5s ease-in-out infinite alternate;
+    }
+    
+    @keyframes shimmerText {
+      0% { filter: drop-shadow(0 0 5px var(--accent)); }
+      50% { filter: drop-shadow(0 0 20px var(--accent2)); }
+      100% { filter: drop-shadow(0 0 5px var(--accent)); }
+    }
+    
+    .loading-subtitle {
+      font-size: 1rem;
+      color: var(--text-light);
+      opacity: 0.7;
+      margin-bottom: 20px;
+      letter-spacing: 2px;
+      font-weight: 300;
+    }
+    
+    .progress-bar {
+      width: 280px;
+      height: 6px;
+      background: rgba(255,255,255,0.12);
+      border-radius: 10px;
+      margin: 18px auto;
+      overflow: hidden;
+      direction: rtl;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.2);
+      position: relative;
+    }
+    
+    .progress-bar::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+      animation: shimmer 1.5s infinite;
+    }
+    
+    @keyframes shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius: 10px;
+      animation: loadProgress 3.8s ease forwards;
+      box-shadow: 0 0 20px var(--accent);
+      position: relative;
+    }
+    
+    @keyframes loadProgress {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
+    
+    .loading-message {
+      margin-top: 16px;
+      font-size: 0.9rem;
+      color: var(--text-light);
+      background: rgba(0,0,0,0.2);
+      padding: 8px 24px;
+      border-radius: 60px;
+      display: inline-block;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255,255,255,0.05);
+      opacity: 0.8;
+      transition: opacity 0.5s ease;
+    }
+    
+    .loading-dots {
+      display: inline-block;
+      animation: dots 1.5s steps(4, end) infinite;
+    }
+    
+    @keyframes dots {
+      0% { content: ''; }
+      25% { content: '.'; }
+      50% { content: '..'; }
+      75% { content: '...'; }
+      100% { content: ''; }
+    }
+
+    .position-input-group {
+      background: rgba(0, 0, 0, 0.1);
+      border-radius: 28px;
+      padding: 12px 20px;
+      margin: 10px 0;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .position-input-group label {
+      font-weight: bold;
+      color: var(--text-light);
+      font-size: 0.9rem;
+    }
+    .position-input-group input {
+      width: 80px;
+      text-align: center;
+      padding: 8px 12px;
+    }
+    .position-input-group .hint {
+      font-size: 0.75rem;
+      color: var(--text-light);
+      opacity: 0.6;
+    }
+
+    /* استایل دکمه PDF و Excel */
+    .pdf-btn {
+      background: #dc2626;
+      color: white;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pdf-btn:hover {
+      background: #b91c1c;
+      transform: scale(1.05);
+    }
+    .excel-btn {
+      background: #217346;
+      color: white;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .excel-btn:hover {
+      background: #1a5c38;
+      transform: scale(1.05);
+    }
+    .export-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width:700px) { 
+      .theme-selector { top: 10px; left: 10px; } 
+      .hero, .card { padding: 18px; }
+      .loading-text { font-size: 2rem; letter-spacing: 2px; }
+      .loading-content { padding: 30px 35px; min-width: auto; border-radius: 60px; }
+      .progress-bar { width: 200px; }
+      .loading-icon { font-size: 3.2rem; }
+      .loading-subtitle { font-size: 0.85rem; }
+      .loading-content::after { border-radius: 62px; }
+      .position-input-group input { width: 60px; }
+    }
+    @media (max-width:480px) {
+      .loading-text { font-size: 1.5rem; letter-spacing: 1px; }
+      .loading-content { padding: 22px 25px; border-radius: 50px; }
+      .loading-message { font-size: 0.75rem; padding: 6px 14px; }
+      .progress-bar { width: 160px; }
+      .loading-icon { font-size: 2.5rem; }
+      .loading-subtitle { font-size: 0.75rem; }
+      .loading-content::after { border-radius: 52px; }
+      .position-input-group input { width: 50px; }
+      .position-input-group { padding: 8px 14px; }
+    }
+
+    /* ===== نوار ناوبری و صفحهٔ اصلی ===== */
+    .container { padding-top: 96px; }
+    .view-hidden { display: none !important; }
+    .sub-pill {
+      position: fixed; top: 86px; left: 50%; transform: translateX(-50%); z-index: 190;
+      display: flex; align-items: center; gap: 3px; padding: 5px; border-radius: 999px;
+      max-width: calc(100vw - 24px);
+      background: color-mix(in srgb, var(--bg1) 62%, transparent);
+      -webkit-backdrop-filter: blur(18px) saturate(170%); backdrop-filter: blur(18px) saturate(170%);
+      border: 1px solid var(--card-border); box-shadow: 0 8px 28px rgba(0,0,0,.2);
+      animation: subIn .45s cubic-bezier(.22,1,.36,1) both;
+    }
+    @keyframes subIn { from { opacity: 0; transform: translate(-50%, -14px) scale(.96); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
+    .sub-item { padding: 7px 20px; border-radius: 999px; font-size: .85rem; font-weight: 700; color: var(--text); background: transparent; border: none; white-space: nowrap; transition: color .25s, background .25s; }
+    .sub-item:hover { color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); transform: none; filter: none; }
+    .sub-item.active { color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
+    .sub-item.cta { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #111827; }
+    .sub-item.cta:hover { color: #111827; background: linear-gradient(135deg, var(--accent), var(--accent2)); filter: brightness(1.08); }
+    .sub-item.cta.active { color: #111827; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent); }
+    body.has-subnav .container { padding-top: 160px; }
+    .view-enter { animation: viewIn .6s cubic-bezier(.22,1,.36,1) both; }
+    @keyframes viewIn { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+
+    .nav-pill {
+      position: fixed; top: 22px; left: 50%; transform: translateX(-50%); z-index: 200;
+      display: flex; align-items: center; gap: 4px; padding: 8px; border-radius: 999px;
+      max-width: calc(100vw - 24px);
+      background: color-mix(in srgb, var(--bg1) 70%, transparent);
+      -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid var(--card-border); box-shadow: 0 10px 40px rgba(0,0,0,.22);
+    }
+    .nav-item {
+      position: relative; padding: 9px 18px; border-radius: 999px; font-size: .9rem; font-weight: 600;
+      color: var(--text); background: transparent; border: none; white-space: nowrap;
+      transition: color .25s, background .25s, box-shadow .25s;
+    }
+    .nav-item:hover { color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); transform: none; filter: none; }
+    .nav-item.active { color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
+    .nav-item.cta { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #111827; margin-inline-start: 4px; }
+    .nav-item.cta:hover { color: #111827; filter: brightness(1.08); }
+    .nav-item.cta.active { color: #111827; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent); }
+    .nav-item .ni { display: none; line-height: 0; }
+    .nav-badge {
+      position: absolute; top: 0; inset-inline-end: 2px; min-width: 18px; height: 18px; padding: 0 5px;
+      border-radius: 9px; background: var(--danger); color: #fff; font-size: 11px; line-height: 18px; text-align: center; font-weight: 700;
+    }
+
+    .home-hero { min-height: calc(100vh - 190px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 44px; padding: 20px 0; }
+    .hero-name {
+      font-size: clamp(2.8rem, 10vw, 8rem); font-weight: 900; line-height: 1.2; letter-spacing: -.02em; margin: 0;
+      background: none; -webkit-background-clip: initial; background-clip: initial; color: var(--text);
+    }
+    .hero-name em {
+      display: block; font-style: normal;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+    .hero-btn {
+      display: inline-flex; align-items: center; gap: 10px; direction: ltr; padding: 15px 32px; border-radius: 999px;
+      font-size: 1.05rem; font-weight: 700; transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s, border-color .3s, background .3s;
+    }
+    .hero-btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #111827; border: none; }
+    .hero-btn.primary:hover { transform: translateY(-3px); box-shadow: 0 14px 40px color-mix(in srgb, var(--accent) 40%, transparent); filter: none; }
+    .hero-btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--card-border); }
+    .hero-btn.ghost:hover { transform: translateY(-3px); border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); filter: none; }
+    .hero-btn .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--success); box-shadow: 0 0 8px var(--success); }
+
+    .theme-pick select { width: 100%; max-width: 420px; font-size: 1rem; padding: 12px 18px; cursor: pointer; }
+    .theme-pick select option { background: var(--bg2); color: var(--text); }
+
+    @media (max-width: 768px) {
+      .container { padding-top: 24px; padding-bottom: 110px; }
+      .sub-pill { top: 12px; }
+      body.has-subnav .container { padding-top: 78px; }
+      .nav-pill { top: auto; bottom: 14px; padding: 6px; gap: 2px; }
+      .nav-item { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 9px; min-width: 52px; font-size: .62rem; }
+      .nav-item .ni { display: block; }
+      .nav-item.cta { margin-inline-start: 0; }
+      .nav-badge { top: -2px; inset-inline-end: 4px; }
+      .home-hero { min-height: calc(100vh - 150px); gap: 36px; }
+      .hero-btn { padding: 13px 24px; font-size: .95rem; }
+      .toast { bottom: 96px; }
+    }
+
+    /* ===== انتخاب زبان و حالت چپ‌چین ===== */
+    .lang-pick { display: inline-flex; gap: 6px; padding: 5px; border-radius: 999px; background: rgba(0,0,0,.2); border: 1px solid var(--card-border); }
+    .lang-btn { padding: 9px 26px; border-radius: 999px; background: transparent; border: none; font-weight: 700; color: var(--text); }
+    .lang-btn:hover { transform: none; filter: none; color: var(--accent); }
+    .lang-btn.active { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #111827; }
+    html[dir="ltr"] th, html[dir="ltr"] td { text-align: left; }
+    html[dir="ltr"] .section-title { border-right: none; padding-right: 0; border-left: 4px solid var(--accent); padding-left: 16px; }
+    html[dir="ltr"] .submission-group { border-right: none; border-left: 3px solid var(--accent); }
+    html[dir="ltr"] .green-dot { margin-left: 0; margin-right: 8px; }
+
+    /* ===== فرم ورود (سبک سایت‌های معمول) ===== */
+    .auth-wrap { min-height: calc(100vh - 190px); display: flex; align-items: center; justify-content: center; padding: 10px 0 30px; }
+    .auth-card {
+      width: 100%; max-width: 440px; padding: 38px 34px 30px; border-radius: 32px; text-align: center;
+      background: var(--card-bg); border: 1px solid var(--card-border);
+      -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px);
+      box-shadow: 0 24px 70px rgba(0,0,0,.35);
+    }
+    .auth-logo {
+      width: 64px; height: 64px; margin: 0 auto 18px; border-radius: 20px; display: grid; place-items: center; font-size: 30px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 10px 30px color-mix(in srgb, var(--accent) 40%, transparent);
+    }
+    .auth-title { font-size: 1.6rem; font-weight: 800; margin: 0 0 6px; color: var(--text); }
+    .auth-sub { color: var(--text-light, var(--text)); opacity: .8; margin: 0 0 26px; font-size: .95rem; }
+    #authForm, .pw-form { display: flex; flex-direction: column; gap: 16px; text-align: start; }
+    .field-label { display: block; font-size: .85rem; font-weight: 600; margin-bottom: 7px; opacity: .85; }
+    .field-box {
+      display: flex; align-items: center; gap: 10px; padding: 0 16px; border-radius: 16px;
+      background: var(--input-bg); border: 1px solid var(--input-border);
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .field-box:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent); }
+    .field-box > svg { flex: 0 0 18px; opacity: .6; }
+    .field-box input { flex: 1; min-width: 0; border: none; background: transparent; box-shadow: none; padding: 14px 0; border-radius: 0; text-align: start; }
+    .field-box input:focus { border: none; box-shadow: none; }
+    .eye { background: transparent; border: none; padding: 6px; line-height: 0; border-radius: 10px; opacity: .65; color: var(--text); }
+    .eye:hover { opacity: 1; transform: none; filter: none; }
+    .eye .off { display: none; } .eye.on .off { display: inline; } .eye.on .on-i { display: none; }
+    .auth-msg { min-height: 20px; font-size: .88rem; line-height: 1.7; text-align: start; }
+    .auth-msg.err { color: var(--danger); } .auth-msg.ok { color: var(--success); }
+    .auth-hint { font-size: .8rem; opacity: .7; line-height: 1.8; margin-top: -6px; }
+    .auth-submit, .pw-submit {
+      width: 100%; padding: 15px; border-radius: 16px; font-weight: 800; font-size: 1.05rem; border: none; color: #111827;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+    }
+    .auth-submit:disabled, .pw-submit:disabled { opacity: .6; cursor: wait; }
+    .auth-switch { margin-top: 22px; font-size: .92rem; opacity: .9; }
+    .link-btn { background: none; border: none; padding: 0 4px; color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; border-radius: 6px; }
+    .link-btn:hover { transform: none; filter: brightness(1.15); }
+    .pw-form { max-width: 420px; }
+    .pw-form input { width: 100%; }
+    .pw-lock { position: absolute; opacity: 0; pointer-events: none; height: 0; width: 0; }
+    @media (max-width: 768px) { .auth-card { padding: 30px 20px 24px; border-radius: 26px; } }
+
+    .caps-warn { align-items: center; gap: 8px; margin-top: 8px; padding: 7px 14px; border-radius: 12px; font-size: .85rem; font-weight: 700; color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); animation: capsIn .25s ease both; }
+    .caps-warn:not([hidden]) { display: flex; }
+    @keyframes capsIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+    .word-btn { background: #2b579a; color: white; padding: 6px 16px; border-radius: 20px; font-size: 0.8rem; border: none; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 6px; }
+    .word-btn:hover { background: #1e3f73; transform: scale(1.05); }
+    .auth-logo svg { display: block; filter: drop-shadow(0 2px 4px rgba(0,0,0,.25)); }
+    .pg-chip { display: inline-flex; align-items: center; gap: 8px; padding: 4px 6px 4px 16px; border-radius: 999px; background: rgba(0,0,0,.22); border: 1px solid var(--card-border); font-weight: 600; margin-inline-start: auto; }
+    .pg-chip input { width: 62px; text-align: center; padding: 6px 8px; border-radius: 999px; }
+    .page-divider { display: flex; align-items: center; gap: 14px; margin: 26px 0 14px; font-weight: 800; color: var(--accent); }
+    .page-divider::before, .page-divider::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--card-border), transparent); }
+    .page-divider:first-child { margin-top: 4px; }
+    .range-tool { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; margin-bottom: 18px; }
+    .range-tool label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: .9rem; }
+    .range-tool input { width: 110px; text-align: center; }
+    .paging-summary { background: rgba(0,0,0,.15); border-radius: 22px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; }
+    .paging-row { padding: 8px 14px; border-radius: 14px; background: rgba(0,0,0,.18); border-right: 3px solid var(--accent); }
+    html[dir="ltr"] .paging-row { border-right: none; border-left: 3px solid var(--accent); }
+
+    /* ===== سرعت: بدون بلور پس‌زمینه روی سطوح بزرگ =====
+       پس‌زمینهٔ صفحه گرادیان ساده است و بلور روی آن دیده نمی‌شود، ولی با هر حرکت موس دوباره محاسبه می‌شد. */
+    .hero, .card, .question-item, .options-group, .btn-dark, .drop-zone, .edit-modal, .modal-overlay,
+    .auth-card, .loading-content, [style*="backdrop-filter"] {
+      -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+    }
+    .question-item, .submission-group, .user-accordion { content-visibility: auto; contain-intrinsic-size: auto 150px; }
+
+    /* ===== نشانگر موس سفارشی (هماهنگ با تم) ===== */
+    html.has-custom-cursor, html.has-custom-cursor * { cursor: none !important; }
+    .cursor-dot, .cursor-ring {
+      position: fixed; top: 0; left: 0; pointer-events: none; z-index: 2147483000;
+      border-radius: 50%; will-change: transform; opacity: 0;
+      transition: opacity .25s ease, width .3s cubic-bezier(.22,1,.36,1), height .3s cubic-bezier(.22,1,.36,1),
+                  border-radius .3s ease, background .3s ease, border-color .4s ease, box-shadow .4s ease;
+    }
+    .cursor-dot {
+      width: 7px; height: 7px;
+      background: var(--accent);
+      border: none;
+      box-shadow: 0 0 10px var(--accent), 0 0 22px color-mix(in srgb, var(--accent) 60%, transparent);
+    }
+    .cursor-ring {
+      width: 42px; height: 42px;
+      border: 1px solid var(--accent);
+      box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 45%, transparent);
+    }
+    .cursor-ring.hover {
+      width: 76px; height: 76px;
+      background: color-mix(in srgb, var(--accent) 20%, transparent);
+      border-color: var(--accent2);
+      box-shadow:
+        0 0 26px color-mix(in srgb, var(--accent) 55%, transparent),
+        inset 0 0 14px color-mix(in srgb, var(--accent) 30%, transparent);
+    }
+    .cursor-ring.text { width: 5px; height: 34px; border-radius: 4px; background: color-mix(in srgb, var(--accent) 35%, transparent); }
+    .cursor-ring.down { width: 30px; height: 30px; }
+    .cursor-ring.hover.down { width: 58px; height: 58px; }
+    @media (max-width: 768px), (hover: none), (pointer: coarse) {
+      .cursor-dot, .cursor-ring { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- نشانگر موس سفارشی -->
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+<!-- ===== صفحه لودینگ ===== -->
+<div id="loadingOverlay" class="loading-overlay">
+  <div class="loading-bubbles" id="bubbleContainer"></div>
+  <div class="loading-content">
+    <span class="loading-icon">💉</span>
+    <div class="loading-text">دکتر حالت چطوره ؟</div>
+    <div class="loading-subtitle">سیستم پرسش و پاسخ پیشرفته</div>
+    <div class="progress-bar"><div class="progress-fill"></div></div>
+    <div id="loadingMessage" class="loading-message">در حال آماده‌سازی <span class="loading-dots"></span></div>
+  </div>
+</div>
+
+
+<div class="container" id="mainContainer" style="display:none;">
+  <!-- نوار ناوبری -->
+  <nav class="nav-pill" id="navPill" aria-label="ناوبری"></nav>
+  <div class="sub-pill" id="subPill" role="tablist" aria-label="بخش‌های سوالات" style="display:none"></div>
+
+  <!-- صفحهٔ اصلی -->
+  <section id="homeView" data-view="home" class="home-hero">
+    <h1 class="hero-name">سامانه پیشرفته<em>پرسش و پاسخ</em></h1>
+    <div class="hero-actions">
+      <button type="button" id="heroViewBtn" class="hero-btn primary">View Information Form <span aria-hidden="true">→</span></button>
+      <button type="button" id="heroAuthBtn" class="hero-btn ghost"><span class="dot" id="heroAuthDot" style="display:none"></span><span id="heroAuthLabel" dir="auto">Login</span></button>
+    </div>
+  </section>
+
+  <div class="auth-wrap" data-view="login">
+    <div class="auth-card">
+      <div class="auth-logo" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="42" height="42" fill="none">
+          <defs><linearGradient id="lgBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".78"/></linearGradient></defs>
+          <path d="M15.5 21v-4.6a8.5 8.5 0 0 1 17 0V21" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/>
+          <rect x="8.5" y="20" width="31" height="21.5" rx="7.5" fill="url(#lgBody)"/>
+          <path d="M14 24.2c3-1.2 7-1.6 10-1.6" stroke="#fff" stroke-opacity=".9" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="24" cy="29.4" r="3.5" fill="#111827" fill-opacity=".86"/>
+          <path d="M24 31.8v4.8" stroke="#111827" stroke-opacity=".86" stroke-width="3.4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h2 class="auth-title" id="authTitle">ورود به حساب</h2>
+      <p class="auth-sub" id="authSub">برای ادامه نام کاربری و رمز عبور خود را وارد کنید</p>
+
+      <form id="authForm" novalidate>
+        <div>
+          <label class="field-label" for="loginUsername">نام کاربری</label>
+          <div class="field-box">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            <input type="text" id="loginUsername" name="username" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="32" dir="auto" placeholder="نام کاربری">
+          </div>
+        </div>
+        <div>
+          <label class="field-label" for="loginPassword">رمز عبور</label>
+          <div class="field-box">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+            <input type="password" id="loginPassword" name="password" autocomplete="current-password" maxlength="128" dir="auto" placeholder="رمز عبور">
+            <button type="button" class="eye" data-for="loginPassword" aria-label="نمایش رمز">
+              <svg class="on-i" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg class="off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4M6.5 6.6A17 17 0 0 0 2 12s3.5 7 10 7a10 10 0 0 0 4.2-.9"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="confirmField" style="display:none">
+          <label class="field-label" for="loginPassword2">تکرار رمز عبور</label>
+          <div class="field-box">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+            <input type="password" id="loginPassword2" name="password2" autocomplete="new-password" maxlength="128" dir="auto" placeholder="تکرار رمز عبور">
+          </div>
+        </div>
+        <div class="auth-hint" id="authHint" style="display:none">نام کاربری ۳ تا ۳۲ حرف، عدد یا _ . - ؛ رمز عبور حداقل ۸ کاراکتر</div>
+        <div id="authMessage" class="auth-msg" role="alert" aria-live="polite"></div>
+        <button type="submit" id="loginBtn" class="auth-submit">ورود</button>
+      </form>
+
+      <div class="auth-switch"><span id="switchText">حساب ندارید؟</span> <button type="button" id="requestRegisterBtn" class="link-btn">درخواست ثبت‌نام</button></div>
+    </div>
+  </div>
+
+  <div id="adminPanel" style="display:none;">
+    <div class="card" data-view="users"><div class="section-title">✅ تایید درخواست‌های ثبت‌نام</div><div id="pendingRequestsList"></div></div>
+    
+    <div class="card" data-view="users">
+      <div class="section-title">👥 مدیریت کاربران</div>
+      <div class="flex-row" style="margin-bottom: 16px;"><input type="text" id="searchUserInput" placeholder="جستجو..." style="flex:2"><button id="searchUserBtn" class="btn-dark">🔍</button></div>
+      <div style="overflow-x:auto; max-height: 400px;"><table id="usersTable"><thead><tr><th>کاربر</th><th>نقش</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody></tbody></table></div>
+    </div>
+
+    <div class="card" data-view="questions" data-sub="design">
+      <div class="section-title">➕ ایجاد سوال جدید</div>
+      <div class="subsection-title">🎯 مجوز انتخاب گزینه:</div>
+      <div class="options-group"><label class="option-item"><input type="radio" name="selectionType" value="single" checked> 🔘 تک گزینه</label><label class="option-item"><input type="radio" name="selectionType" value="multi"> ☑️ چند گزینه</label></div>
+      <div class="subsection-title">📝 نوع پاسخ:</div>
+      <div class="options-group"><label class="option-item"><input type="radio" name="answerType" value="date"> 📅 تاریخ</label><label class="option-item"><input type="radio" name="answerType" value="image"> 🖼️ تصویر</label><label class="option-item"><input type="radio" name="answerType" value="descriptive"> 📝 تشریحی</label><label class="option-item"><input type="radio" name="answerType" value="choice" checked> 🔘 انتخاب گزینه</label></div>
+      <div class="subsection-title">⚠️ نوع اهمیت پاسخ:</div>
+      <div class="options-group"><label class="option-item"><input type="radio" name="required" value="required" checked> 🔴 اجباری</label><label class="option-item"><input type="radio" name="required" value="optional"> 🟢 غیر اجباری</label></div>
+      <input type="text" id="questionText" placeholder="متن سوال..." style="width:100%; margin: 15px 0;">
+      
+      <div class="position-input-group">
+        <label>🔢 شماره ترتیب سوال:</label>
+        <input type="number" id="questionPosition" min="1" value="1" style="width:80px;">
+        <span class="hint">(عدد 1 = ابتدا، آخرین شماره = انتها)</span>
+      </div>
+      
+      <div id="optionsManagerSection" style="background:rgba(0,0,0,0.15); border-radius:28px; padding:20px; margin:15px 0;">
+        <div class="subsection-title">📋 گزینه‌ها:</div><div id="optionsList" style="margin-bottom: 12px;"></div>
+        <div class="flex-row"><input type="text" id="newOptionInput" placeholder="متن گزینه جدید" style="flex:2"><button id="addOptionBtn" class="btn-dark">➕ افزودن</button></div>
+      </div>
+      
+      <div><label class="option-item"><input type="checkbox" id="hasImageCheck"> 🖼️ افزودن تصویر به سوال</label></div>
+      <div id="imageUploadArea" style="display:none; margin-top: 12px;">
+        <div id="dropZone" class="drop-zone">📸 کلیک یا کشیدن تصویر<input type="file" id="fileInput" accept="image/*" style="display:none;"></div>
+        <div id="questionImagePreview"></div>
+      </div>
+      
+      <div id="dependencySection" style="margin-top:15px; background:rgba(0,0,0,0.15); border-radius:28px; padding:20px;">
+        <label class="option-item"><input type="checkbox" id="hasDependencyCheck"> 🔗 سوال وابسته (شرطی)</label>
+        <div id="dependencyConfig" style="display:none; margin-top:12px;">
+          <div class="flex-row">
+            <select id="parentQuestionSelect" style="flex:2;"><option value="">-- سوال والد را انتخاب کنید --</option></select>
+            <input type="text" id="triggerAnswerInput" placeholder="پاسخ محرک (مثلاً بله)" style="flex:1;">
+          </div>
+          <div style="font-size:0.8rem; margin-top:8px;">این سوال فقط وقتی نمایش داده می‌شود که در سوال والد، پاسخ واردشده انتخاب شده باشد.</div>
+        </div>
+      </div>
+
+      <button id="createQuestionBtn" class="btn-primary" style="width:100%; margin-top: 20px;">✅ ایجاد سوال</button>
+    </div>
+
+    <div class="card" data-view="questions" data-sub="changes"><div class="section-title">📋 لیست سوالات (ترتیب + حذف + ویرایش)</div><div id="questionsAdminList"></div></div>
+
+    <div class="card" data-view="questions" data-sub="changes">
+      <div class="section-title">📄 مدیریت صفحه‌بندی سوالات</div>
+      <div class="subsection-title">چند سوال را یکجا در یک صفحه قرار دهید</div>
+      <div class="range-tool">
+        <label>از سوال <input type="number" id="rangeFrom" min="1" inputmode="numeric" placeholder="1"></label>
+        <label>تا سوال <input type="number" id="rangeTo" min="1" inputmode="numeric" placeholder="5"></label>
+        <label>در صفحه <input type="number" id="rangePage" min="1" inputmode="numeric" placeholder="1"></label>
+        <button type="button" id="applyRangeBtn" class="btn-success">✅ اعمال</button>
+      </div>
+      <div id="pagingManagerContainer" class="paging-summary"></div>
+      <div class="flex-row" style="margin-top:16px;">
+        <button type="button" id="resetPagingBtn" class="btn-danger">🔄 بازنشانی (همه در صفحه ۱)</button>
+      </div>
+    </div>
+
+    <!-- ===== بخش Export/Import ===== -->
+    <div class="card" data-view="data">
+      <div class="section-title">💾 پشتیبان‌گیری و انتقال داده</div>
+      <div class="flex-row" style="gap: 15px; flex-wrap: wrap;">
+        <button id="exportAllDataBtn" class="btn-primary" style="padding: 12px 30px;">
+          📥 خروجی گرفتن از همه داده‌ها
+        </button>
+        <button id="importDataBtn" class="btn-secondary" style="padding: 12px 30px;" onclick="document.getElementById('importFileInput').click()">
+          📤 وارد کردن داده از فایل
+        </button>
+        <input type="file" id="importFileInput" accept=".json" style="display:none;">
+        <button id="mergeDataBtn" class="btn-warning" style="padding: 12px 30px;">
+          🔄 ادغام با داده‌های موجود
+        </button>
+      </div>
+      <div id="dataStatus" style="margin-top: 15px; color: var(--text-light); font-size: 0.9rem;"></div>
+    </div>
+
+    <div class="card" data-view="questions" data-sub="answers">
+      <div class="section-title">📊 مشاهده پاسخ‌های کاربران</div>
+      <div class="subsection-title">🔍 جستجوی سریع بر اساس نام ثبت</div>
+      <div class="flex-row" style="margin-bottom: 20px;">
+        <input type="text" id="submissionSearchInput" placeholder="نام ثبت را تایپ کنید..." style="flex:2;">
+        <button id="clearSearchBtn" class="btn-dark">✖️ پاک کردن</button>
+      </div>
+      <div id="submissionSearchResults" style="margin-bottom: 25px;"></div>
+      <hr style="border-color: var(--card-border); margin: 25px 0;">
+      <div class="subsection-title">👥 لیست کاربران</div>
+      <div id="usersAnswersList"></div>
+    </div>
+  </div>
+
+  <div id="userQuestionsSection" data-view="form" style="display:none;">
+    <div class="card">
+      <div class="section-title">📝 پرسش‌نامه (صفحه <span id="currentPageNum">1</span> از <span id="totalPagesNum">1</span>)</div>
+      <div id="questionsUserContainer"></div>
+      <div class="pagination-bar">
+        <button id="prevPageBtn" class="btn-dark">⬅️ صفحه قبل</button>
+        <span id="pageIndicator" style="font-weight: bold;"></span>
+        <button id="nextPageBtn" class="btn-dark">صفحه بعد ➡️</button>
+      </div>
+      <button id="reviewAnswersBtn" class="btn-primary" style="width:100%; margin-top: 25px;">🔍 مرور و تایید نهایی</button>
+    </div>
+  </div>
+  <!-- تنظیمات -->
+  <div class="card" id="settingsView" data-view="settings">
+    <div class="section-title">⚙️ تنظیمات</div>
+    <div class="subsection-title">🌐 زبان</div>
+    <div class="lang-pick" translate="no">
+      <button type="button" class="lang-btn" data-lang="fa">فارسی</button>
+      <button type="button" class="lang-btn" data-lang="en">English</button>
+    </div>
+    <div class="subsection-title" style="margin-top:26px;">🎨 تم برنامه</div>
+    <div class="theme-pick">
+      <select id="themeSelect">
+    <optgroup label="🌙 تم‌های تیره"><option value="deepnavy">🌊 Deep Navy</option><option value="magicpurple">🔮 Magic Purple</option><option value="royalemerald">💚 Royal Emerald</option><option value="sunsetorange">🌅 Sunset Orange</option><option value="flamingopink">🦩 Flamingo Pink</option><option value="iceblue">❄️ Ice Blue</option><option value="militaryolive">🪖 Military Olive</option><option value="galaxywine">🍷 Galaxy Wine</option><option value="desertgold">🏜️ Desert Gold</option><option value="seaturquoise">🌊 Sea Turquoise</option></optgroup>
+    <optgroup label="☀️ تم‌های روشن"><option value="pinkmist">🌸 Pink Mist</option><option value="springbreeze">🍃 Spring Breeze</option><option value="skyblue">💙 Sky Blue</option><option value="ripepeach">🍑 Ripe Peach</option><option value="gentlelavender">💜 Gentle Lavender</option><option value="coolmint">🌿 Cool Mint</option><option value="warmcaramel">☕ Warm Caramel</option><option value="freshcoral">🐠 Fresh Coral</option><option value="lemonyellow">🍋 Lemon Yellow</option><option value="cloudylilac">☁️ Cloudy Lilac</option></optgroup>
+  </select>
+    </div>
+    <div class="subsection-title" style="margin-top:26px;">👤 حساب کاربری</div>
+    <div id="settingsAccount" class="badge"></div>
+    <div class="flex-row" style="margin-top:14px;">
+      <button type="button" id="settingsLoginBtn" class="btn-secondary">ورود</button>
+      <button type="button" id="settingsLogoutBtn" class="btn-dark">خروج از حساب</button>
+    </div>
+    <div id="pwSection" style="display:none; margin-top:26px;">
+      <div class="subsection-title">🔑 تغییر رمز عبور</div>
+      <form id="pwForm" class="pw-form" novalidate>
+        <input type="text" id="pwUser" class="pw-lock" autocomplete="username" tabindex="-1" aria-hidden="true">
+        <input type="password" id="pwCurrent" autocomplete="current-password" maxlength="128" placeholder="رمز عبور فعلی">
+        <input type="password" id="pwNew" autocomplete="new-password" maxlength="128" placeholder="رمز عبور جدید (حداقل ۸ کاراکتر)">
+        <input type="password" id="pwNew2" autocomplete="new-password" maxlength="128" placeholder="تکرار رمز عبور جدید">
+        <div id="pwMsg" class="auth-msg" role="alert" aria-live="polite"></div>
+        <button type="submit" id="pwBtn" class="pw-submit">تغییر رمز عبور</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    const DB = {
+      users: 'qa_users',
+      questions: 'qa_questions',
+      answers: 'qa_answers',
+      current: 'qa_user',
+      pending: 'qa_pending',
+      banned: 'qa_banned',
+      submissionCounter: 'qa_submission_counter',
+      lastAnswerTime: 'qa_last_answer_time',
+      paging: 'qa_paging'
+    };
+    const MAIN_ADMIN = "MrEconomy26";
+
+    const getUsers = () => JSON.parse(localStorage.getItem(DB.users)) || [];
+    const saveUsers = u => localStorage.setItem(DB.users, JSON.stringify(u));
+    const getPending = () => JSON.parse(localStorage.getItem(DB.pending)) || [];
+    const savePending = p => localStorage.setItem(DB.pending, JSON.stringify(p));
+    const getQuestions = () => JSON.parse(localStorage.getItem(DB.questions)) || [];
+    const setQuestions = q => localStorage.setItem(DB.questions, JSON.stringify(q));
+    const getAnswers = () => JSON.parse(localStorage.getItem(DB.answers)) || [];
+    const setAnswers = a => localStorage.setItem(DB.answers, JSON.stringify(a));
+    const getBanned = () => JSON.parse(localStorage.getItem(DB.banned)) || [];
+    const setBanned = b => localStorage.setItem(DB.banned, JSON.stringify(b));
+    const getSubmissionCounter = () => JSON.parse(localStorage.getItem(DB.submissionCounter)) || {};
+    const setSubmissionCounter = c => localStorage.setItem(DB.submissionCounter, JSON.stringify(c));
+    const getLastAnswerTime = () => JSON.parse(localStorage.getItem(DB.lastAnswerTime)) || {};
+    const setLastAnswerTime = t => localStorage.setItem(DB.lastAnswerTime, JSON.stringify(t));
+    const getPaging = () => JSON.parse(localStorage.getItem(DB.paging)) || null;
+    const setPaging = p => localStorage.setItem(DB.paging, JSON.stringify(p));
+
+    let loggedUser = loadSession();
+    let tempOptions = [];
+    let currentImageDataUrl = null;
+    let currentAnswers = {};
+    let userCurrentPage = 1;
+    let currentEditingQuestionId = null;
+
+    function showToast(msg, success = true) {
+      const t = document.createElement('div');
+      t.className = 'toast';
+      t.textContent = `${success ? '✅' : '❌'} ${msg}`;
+      t.style.marginBottom = (document.querySelectorAll('.toast').length * 62) + 'px';   // پیام‌های هم‌زمان روی هم نیفتند
+      document.body.appendChild(t);
+      setTimeout(() => t.remove(), 3000);
+    }
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"'`]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;', '`': '&#96;' }[m]));
+    }
+
+    // ====== خروجی PDF / Excel / Word ======
+    // بدون هیچ کتابخانهٔ بیرونی ساخته می‌شوند؛ پس بدون اینترنت هم کار می‌کنند.
+    const _te = new TextEncoder();
+    const xmlEsc = s => String(s ?? '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[m]));
+    const safeName = s => String(s).replace(/[\\/:*?"<>|\u0000-\u001f]/g, '_').replace(/\s+/g, '_').slice(0, 80) || 'file';
+    function downloadBlob(blob, name) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = name; a.style.display = 'none';
+      document.body.appendChild(a); a.click();
+      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 5000);
+    }
+    const _crcT = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+    function crc32(b) { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = _crcT[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+    // ساخت فایل ZIP (بدون فشرده‌سازی) برای .xlsx و .docx
+    function makeZip(files, mime) {
+      const parts = [], central = []; let off = 0;
+      const d = new Date();
+      const dt = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1);
+      const dd = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+      files.forEach(f => {
+        const nm = _te.encode(f.name), data = typeof f.data === 'string' ? _te.encode(f.data) : f.data, crc = crc32(data);
+        const lh = new DataView(new ArrayBuffer(30));
+        lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true); lh.setUint16(8, 0, true);
+        lh.setUint16(10, dt, true); lh.setUint16(12, dd, true); lh.setUint32(14, crc, true);
+        lh.setUint32(18, data.length, true); lh.setUint32(22, data.length, true); lh.setUint16(26, nm.length, true); lh.setUint16(28, 0, true);
+        parts.push(new Uint8Array(lh.buffer), nm, data);
+        const ch = new DataView(new ArrayBuffer(46));
+        ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true); ch.setUint16(10, 0, true);
+        ch.setUint16(12, dt, true); ch.setUint16(14, dd, true); ch.setUint32(16, crc, true);
+        ch.setUint32(20, data.length, true); ch.setUint32(24, data.length, true); ch.setUint16(28, nm.length, true);
+        ch.setUint32(42, off, true);
+        central.push(new Uint8Array(ch.buffer), nm);
+        off += 30 + nm.length + data.length;
+      });
+      const cdSize = central.reduce((s, a) => s + a.length, 0);
+      const end = new DataView(new ArrayBuffer(22));
+      end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true);
+      end.setUint32(12, cdSize, true); end.setUint32(16, off, true);
+      return new Blob([...parts, ...central, new Uint8Array(end.buffer)], { type: mime });
+    }
+
+    // داده‌های گزارش یک ثبت
+    function buildReport(username, submissionNumber) {
+      const answers = getAnswers().filter(a => a.username === username && a.submissionNumber === submissionNumber);
+      if (!answers.length) { showToast("پاسخی برای این ثبت وجود ندارد!", false); return null; }
+      const rtl = lang !== 'en';
+      const rows = answers.map((ans, i) => {
+        let text = String(ans.answer ?? ''), img = null;
+        if (text.startsWith('data:image')) { img = text; text = ''; }
+        else if (text.startsWith('[') && text.endsWith(']')) {
+          try { const p = JSON.parse(text); if (Array.isArray(p)) text = p.join(rtl ? '، ' : ', '); } catch (e) {}
+        }
+        return { n: i + 1, q: String(ans.questionText ?? ''), text, img };
+      });
+      const label = String(answers[0].submissionLabel || submissionNumber);
+      return {
+        rtl, rows, username, label,
+        date: String(answers[0].timestamp || new Date().toLocaleString('fa-IR')),
+        L: { title: tr('گزارش پاسخ‌ها'), sys: tr('سیستم پرسش و پاسخ پیشرفته'), user: tr('کاربر:'), name: tr('نام ثبت:'), date: tr('تاریخ:'), no: tr('شماره'), q: tr('سوال'), a: tr('پاسخ'), img: tr('[تصویر آپلود شده]'), sheet: rtl ? 'پاسخ‌ها' : 'Answers' },
+        fileBase: safeName(`${rtl ? 'پاسخ' : 'answers'}_${username}_${label}`)
+      };
+    }
+    // آماده‌سازی تصویر: تبدیل به JPEG با اندازهٔ مناسب
+    function prepImage(dataUrl, maxW = 1100) {
+      return new Promise(res => {
+        const im = new Image();
+        im.onload = () => {
+          const k = Math.min(1, maxW / im.naturalWidth), w = Math.max(1, Math.round(im.naturalWidth * k)), h = Math.max(1, Math.round(im.naturalHeight * k));
+          const c = document.createElement('canvas'); c.width = w; c.height = h;
+          const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.drawImage(im, 0, 0, w, h);
+          const b64 = c.toDataURL('image/jpeg', 0.88).split(',')[1], bin = atob(b64), bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          res({ bytes, w, h, canvas: c });
+        };
+        im.onerror = () => res(null);
+        im.src = dataUrl;
+      });
+    }
+    const exportDone = (kind, name) => showToast(`فایل ${kind} با نام "${name}" دانلود شد`);
+    const exportFail = e => { console.error(e); showToast('خطا در ساخت فایل', false); };
+
+    // ---------- Excel (.xlsx) ----------
+    function generateExcel(username, submissionNumber) {
+      try {
+        const r = buildReport(username, submissionNumber); if (!r) return;
+        const cell = (ref, v, s) => typeof v === 'number'
+          ? `<c r="${ref}" s="${s}"><v>${v}</v></c>`
+          : `<c r="${ref}" t="inlineStr" s="${s}"><is><t xml:space="preserve">${xmlEsc(String(v).slice(0, 32000))}</t></is></c>`;
+        let rowsXml = '', rn = 0;
+        const addRow = (cells, ht) => { rn++; rowsXml += `<row r="${rn}"${ht ? ` ht="${ht}" customHeight="1"` : ''}>${cells.map((c, i) => cell('ABC'[i] + rn, c[0], c[1])).join('')}</row>`; };
+        addRow([[r.L.title, 3], ['', 3], ['', 3]], 30);
+        addRow([[r.L.sys, 6], ['', 6], ['', 6]]);
+        addRow([[r.L.user, 4], [r.username, 7], ['', 7]]);
+        addRow([[r.L.name, 4], [r.label, 7], ['', 7]]);
+        addRow([[r.L.date, 4], [r.date, 7], ['', 7]]);
+        addRow([['', 0]]);
+        addRow([[r.L.no, 1], [r.L.q, 1], [r.L.a, 1]], 22);
+        r.rows.forEach(x => addRow([[x.n, 5], [x.q, 2], [x.img ? r.L.img : x.text, 2]]));
+        const sheet = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0"${r.rtl ? ' rightToLeft="1"' : ''}/></sheetViews><sheetFormatPr defaultRowHeight="15"/><cols><col min="1" max="1" width="14" customWidth="1"/><col min="2" max="2" width="48" customWidth="1"/><col min="3" max="3" width="56" customWidth="1"/></cols><sheetData>${rowsXml}</sheetData><mergeCells count="2"><mergeCell ref="A1:C1"/><mergeCell ref="A2:C2"/></mergeCells><pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>`;
+        const font = (b, sz, col) => `<font>${b ? '<b/>' : ''}<sz val="${sz}"/><color rgb="${col}"/><name val="Tahoma"/><family val="2"/></font>`;
+        const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="5">${font(0, 11, 'FF111827')}${font(1, 11, 'FFFFFFFF')}${font(1, 16, 'FFB45309')}${font(1, 11, 'FF111827')}${font(0, 10, 'FF6B7280')}</fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1E293B"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FFD1D5DB"/></left><right style="thin"><color rgb="FFD1D5DB"/></right><top style="thin"><color rgb="FFD1D5DB"/></top><bottom style="thin"><color rgb="FFD1D5DB"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="8"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf><xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="top"/></xf><xf numFmtId="0" fontId="4" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="center"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment horizontal="${r.rtl ? 'right' : 'left'}"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+        const blob = makeZip([
+          { name: '[Content_Types].xml', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>' },
+          { name: '_rels/.rels', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>' },
+          { name: 'xl/workbook.xml', data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="${xmlEsc(r.L.sheet)}" sheetId="1" r:id="rId1"/></sheets></workbook>` },
+          { name: 'xl/_rels/workbook.xml.rels', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>' },
+          { name: 'xl/styles.xml', data: styles },
+          { name: 'xl/worksheets/sheet1.xml', data: sheet }
+        ], 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+        const name = r.fileBase + '.xlsx';
+        downloadBlob(blob, name); exportDone('Excel', name);
+      } catch (e) { exportFail(e); }
+    }
+
+    // ---------- Word (.docx) ----------
+    async function generateWord(username, submissionNumber) {
+      try {
+        const r = buildReport(username, submissionNumber); if (!r) return;
+        showToast('در حال ساخت فایل...');
+        const bidi = r.rtl ? '<w:bidi/>' : '', rtlR = r.rtl ? '<w:rtl/>' : '';
+        const run = (t, o = {}) => `<w:r><w:rPr><w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>${o.b ? '<w:b/><w:bCs/>' : ''}${o.color ? `<w:color w:val="${o.color}"/>` : ''}<w:sz w:val="${o.sz || 22}"/><w:szCs w:val="${o.sz || 22}"/>${rtlR}</w:rPr><w:t xml:space="preserve">${xmlEsc(t)}</w:t></w:r>`;
+        const para = (inner, o = {}) => `<w:p><w:pPr>${bidi}<w:spacing w:before="${o.before || 0}" w:after="${o.after ?? 80}"/>${o.center ? '<w:jc w:val="center"/>' : ''}</w:pPr>${inner}</w:p>`;
+        const imgs = []; let did = 0;
+        const picRun = (im, idx) => {
+          const wpx = Math.min(im.w, 380), hpx = Math.round(im.h * wpx / im.w), cx = wpx * 9525, cy = hpx * 9525; did++;
+          return `<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${did}" name="Image ${did}"/><wp:cNvGraphicFramePr><a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${did}" name="image${idx}.jpg"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rIdImg${idx}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`;
+        };
+        const W = [1150, 3750, 4738];
+        const bd = '<w:top w:val="single" w:sz="4" w:space="0" w:color="D1D5DB"/><w:left w:val="single" w:sz="4" w:space="0" w:color="D1D5DB"/><w:bottom w:val="single" w:sz="4" w:space="0" w:color="D1D5DB"/><w:right w:val="single" w:sz="4" w:space="0" w:color="D1D5DB"/>';
+        const tc = (w, inner, fill) => `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/><w:tcBorders>${bd}</w:tcBorders>${fill ? `<w:shd w:val="clear" w:color="auto" w:fill="${fill}"/>` : ''}<w:tcMar><w:top w:w="70" w:type="dxa"/><w:bottom w:w="70" w:type="dxa"/></w:tcMar></w:tcPr>${inner}</w:tc>`;
+        let rowsXml = `<w:tr><w:trPr><w:tblHeader/></w:trPr>${[r.L.no, r.L.q, r.L.a].map((t, i) => tc(W[i], para(run(t, { b: 1, color: 'FFFFFF' }), { center: 1, after: 0 }), '1E293B')).join('')}</w:tr>`;
+        for (const x of r.rows) {
+          let ans = '';
+          if (x.img) {
+            const im = await prepImage(x.img, 900);
+            if (im) { imgs.push(im); ans = para(picRun(im, imgs.length), { after: 0 }); } else ans = para(run(r.L.img), { after: 0 });
+          } else ans = x.text.split(/\r?\n/).map(l => para(run(l), { after: 0 })).join('') || para('', { after: 0 });
+          rowsXml += `<w:tr><w:trPr><w:cantSplit/></w:trPr>${tc(W[0], para(run(String(x.n)), { center: 1, after: 0 }))}${tc(W[1], para(run(x.q, { b: 1 }), { after: 0 }))}${tc(W[2], ans)}</w:tr>`;
+        }
+        const table = `<w:tbl><w:tblPr>${r.rtl ? '<w:bidiVisual/>' : ''}<w:tblW w:w="${W[0] + W[1] + W[2]}" w:type="dxa"/><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>${W.map(w => `<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>${rowsXml}</w:tbl>`;
+        const body = para(run(r.L.title, { b: 1, sz: 40, color: 'B45309' }), { center: 1, after: 40 })
+          + para(run(r.L.sys, { sz: 20, color: '6B7280' }), { center: 1, after: 240 })
+          + para(run(r.L.user + ' ', { b: 1 }) + run(r.username))
+          + para(run(r.L.name + ' ', { b: 1 }) + run(r.label))
+          + para(run(r.L.date + ' ', { b: 1 }) + run(r.date), { after: 240 })
+          + table
+          + para(run(r.L.sys + ' | ' + new Date().toLocaleString(r.rtl ? 'fa-IR' : 'en-US'), { sz: 18, color: '9CA3AF' }), { center: 1, before: 240 });
+        const doc = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="708" w:footer="708" w:gutter="0"/>${bidi}</w:sectPr></w:body></w:document>`;
+        const files = [
+          { name: '[Content_Types].xml', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="jpg" ContentType="image/jpeg"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>' },
+          { name: '_rels/.rels', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>' },
+          { name: 'word/styles.xml', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/><w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="en-US" w:bidi="fa-IR"/></w:rPr></w:rPrDefault></w:docDefaults></w:styles>' },
+          { name: 'word/_rels/document.xml.rels', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rIdSt" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' + imgs.map((_, i) => `<Relationship Id="rIdImg${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/image${i + 1}.jpg"/>`).join('') + '</Relationships>' },
+          { name: 'word/document.xml', data: doc },
+          ...imgs.map((im, i) => ({ name: `word/media/image${i + 1}.jpg`, data: im.bytes }))
+        ];
+        const blob = makeZip(files, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+        const name = r.fileBase + '.docx';
+        downloadBlob(blob, name); exportDone('Word', name);
+      } catch (e) { exportFail(e); }
+    }
+
+    // ---------- PDF ----------
+    // صفحه‌ها با canvas کشیده می‌شوند (حروف فارسی درست اتصال می‌گیرند) و در یک PDF استاندارد A4 جمع می‌شوند.
+    async function generatePDF(username, submissionNumber) {
+      try {
+        const r = buildReport(username, submissionNumber); if (!r) return;
+        showToast('در حال ساخت فایل...');
+        try { await Promise.all([document.fonts.load('400 14px Mikhak'), document.fonts.load('700 16px Mikhak')]); } catch (e) {}
+        const SC = 2, PW = 794, PH = 1123, M = 46, CW = PW - 2 * M, FOOT = 46;
+        const F = 'Mikhak, Vazirmatn, Tahoma, "Segoe UI", Arial, sans-serif', rtl = r.rtl;
+        const mctx = document.createElement('canvas').getContext('2d');
+        const wrap = (text, font, maxW) => {
+          mctx.font = font; mctx.direction = rtl ? 'rtl' : 'ltr';
+          const out = [];
+          String(text).split(/\r?\n/).forEach(par => {
+            const words = par.split(/\s+/).filter(Boolean);
+            if (!words.length) { out.push(''); return; }
+            let line = '';
+            const flush = () => { if (line) out.push(line); line = ''; };
+            words.forEach(w => {
+              while (mctx.measureText(w).width > maxW) {                 // کلمهٔ خیلی بلند را بشکن
+                let k = w.length; while (k > 1 && mctx.measureText(w.slice(0, k)).width > maxW) k--;
+                flush(); out.push(w.slice(0, k)); w = w.slice(k);
+              }
+              const t = line ? line + ' ' + w : w;
+              if (mctx.measureText(t).width <= maxW || !line) line = t; else { out.push(line); line = w; }
+            });
+            flush();
+          });
+          return out;
+        };
+        const pages = []; let ops, y;
+        const newPage = () => { ops = []; pages.push(ops); y = M; };
+        const need = h => { if (y + h > PH - FOOT - M + 20) newPage(); };
+        const X = (off, w = 0) => rtl ? PW - M - off - w : M + off;        // لبهٔ چپِ یک مستطیل
+        const textAt = (t, off, yy, font, color) => ops.push({ k: 't', t, x: rtl ? PW - M - off : M + off, y: yy, font, color });
+        newPage();
+        // سربرگ
+        ops.push({ k: 'r', x: 0, y: 0, w: PW, h: 92, color: '#f59e0b' });
+        ops.push({ k: 'tc', t: r.L.title, x: PW / 2, y: 40, font: `700 26px ${F}`, color: '#111827' });
+        ops.push({ k: 'tc', t: r.L.sys, x: PW / 2, y: 70, font: `400 13px ${F}`, color: '#3b2a05' });
+        y = 118;
+        const meta = [[r.L.user, r.username], [r.L.name, r.label], [r.L.date, r.date]];
+        ops.push({ k: 'rr', x: M, y: y - 14, w: CW, h: 22 + meta.length * 26, color: '#f1f5f9', stroke: '#e2e8f0' });
+        meta.forEach(([a, b], i) => {
+          const yy = y + 12 + i * 26;
+          textAt(a, 16, yy, `700 14px ${F}`, '#475569');
+          mctx.font = `700 14px ${F}`;
+          textAt(b, 16 + mctx.measureText(a).width + 10, yy, `400 14px ${F}`, '#111827');
+        });
+        y += 40 + meta.length * 26;
+        // سوال‌ها و پاسخ‌ها
+        for (const x of r.rows) {
+          const qLines = wrap(x.q, `700 15px ${F}`, CW - 52), qH = qLines.length * 24;
+          let aLines = [], img = null, imgH = 0, imgW = 0;
+          if (x.img) {
+            img = await prepImage(x.img, 900);
+            if (img) { imgW = Math.min(img.w, CW - 40, 320); imgH = Math.round(img.h * imgW / img.w); if (imgH > 340) { imgH = 340; imgW = Math.round(img.w * imgH / img.h); } }
+            else aLines = [r.L.img];
+          } else aLines = wrap(x.text || '—', `400 14px ${F}`, CW - 40);
+          need(qH + 14 + (img ? imgH + 10 : 26));
+          // شمارهٔ سوال
+          ops.push({ k: 'rr', x: X(0, 30), y: y - 2, w: 30, h: 24, color: '#fef3c7', stroke: '#fde68a' });
+          ops.push({ k: 'tc', t: String(x.n), x: X(0, 30) + 15, y: y + 10, font: `700 13px ${F}`, color: '#b45309' });
+          qLines.forEach((l, i) => { textAt(l, 42, y + 10 + i * 24, `700 15px ${F}`, '#111827'); });
+          y += qH + 6;
+          if (img) {
+            need(imgH + 10);
+            ops.push({ k: 'i', canvas: img.canvas, x: X(22, imgW), y: y, w: imgW, h: imgH });
+            y += imgH + 10;
+          } else {
+            aLines.forEach((l, i) => {
+              if (i > 0) need(22);
+              ops.push({ k: 'r', x: X(18, 3), y: y - 6, w: 3, h: 22, color: '#fcd34d' });
+              textAt(l, 30, y + 10, `400 14px ${F}`, '#374151');
+              y += 22;
+            });
+            y += 4;
+          }
+          ops.push({ k: 'r', x: M, y: y + 2, w: CW, h: 1, color: '#e5e7eb' });
+          y += 16;
+        }
+        // رسم صفحه‌ها
+        const jpegs = [];
+        for (let p = 0; p < pages.length; p++) {
+          const c = document.createElement('canvas'); c.width = PW * SC; c.height = PH * SC;
+          const g = c.getContext('2d'); g.scale(SC, SC);
+          g.fillStyle = '#ffffff'; g.fillRect(0, 0, PW, PH); g.textBaseline = 'middle';
+          pages[p].concat([
+            { k: 'r', x: M, y: PH - FOOT, w: CW, h: 1, color: '#e5e7eb' },
+            { k: 'tc', t: `${p + 1} / ${pages.length}`, x: PW / 2, y: PH - FOOT + 22, font: `400 12px ${F}`, color: '#6b7280' }
+          ]).forEach(o => {
+            if (o.k === 'r') { g.fillStyle = o.color; g.fillRect(o.x, o.y, o.w, o.h); }
+            else if (o.k === 'rr') { g.fillStyle = o.color; g.strokeStyle = o.stroke; g.lineWidth = 1; g.beginPath(); g.roundRect(o.x, o.y, o.w, o.h, 8); g.fill(); g.stroke(); }
+            else if (o.k === 'i') { g.drawImage(o.canvas, o.x, o.y, o.w, o.h); }
+            else { g.font = o.font; g.fillStyle = o.color; g.direction = rtl ? 'rtl' : 'ltr'; g.textAlign = o.k === 'tc' ? 'center' : (rtl ? 'right' : 'left'); g.fillText(o.t, o.x, o.y); }
+          });
+          const b64 = c.toDataURL('image/jpeg', 0.93).split(',')[1], bin = atob(b64), bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          jpegs.push({ bytes, w: c.width, h: c.height });
+        }
+        // ساخت فایل PDF
+        const parts = [], offs = []; let pos = 0;
+        const put = d => { const u = typeof d === 'string' ? _te.encode(d) : d; parts.push(u); pos += u.length; };
+        const n = jpegs.length;
+        put(new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x2D, 0x31, 0x2E, 0x34, 0x0A, 0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
+        const obj = (id, fn) => { offs[id] = pos; put(`${id} 0 obj\n`); fn(); put('\nendobj\n'); };
+        obj(1, () => put('<< /Type /Catalog /Pages 2 0 R >>'));
+        obj(2, () => put(`<< /Type /Pages /Kids [${jpegs.map((_, i) => `${3 + 3 * i} 0 R`).join(' ')}] /Count ${n} >>`));
+        jpegs.forEach((j, i) => {
+          const pg = 3 + 3 * i, ct = 4 + 3 * i, im = 5 + 3 * i, cs = 'q 595.28 0 0 841.89 0 0 cm /Im0 Do Q';
+          obj(pg, () => put(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 ${im} 0 R >> >> /Contents ${ct} 0 R >>`));
+          obj(ct, () => put(`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`));
+          obj(im, () => { put(`<< /Type /XObject /Subtype /Image /Width ${j.w} /Height ${j.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${j.bytes.length} >>\nstream\n`); put(j.bytes); put('\nendstream'); });
+        });
+        const total = 3 + 3 * n, xref = pos;
+        put(`xref\n0 ${total}\n0000000000 65535 f \n` + Array.from({ length: total - 1 }, (_, i) => String(offs[i + 1]).padStart(10, '0') + ' 00000 n \n').join(''));
+        put(`trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+        const name = r.fileBase + '.pdf';
+        downloadBlob(new Blob(parts, { type: 'application/pdf' }), name); exportDone('PDF', name);
+      } catch (e) { exportFail(e); }
+    }
+
+    // ====== توابع اصلی ======
+    function compactPageMapping(mapping) {
+      const unique = [...new Set(mapping)].sort((a, b) => a - b);
+      const map = {};
+      unique.forEach((p, i) => map[p] = i + 1);
+      return mapping.map(p => map[p] || 1);
+    }
+    function getQuestionPageMapping() {
+      const q = getQuestions();
+      const stored = getPaging();
+      if (stored && stored.length === q.length) return stored;
+      const def = new Array(q.length).fill(1);
+      setPaging(def);
+      return def;
+    }
+    function saveQuestionPageMapping(mapping) { setPaging(mapping); }
+    function getQuestionsOfPage(pageNum) {
+      const q = getQuestions();
+      const map = getQuestionPageMapping();
+      return q.filter((_, i) => map[i] === pageNum);
+    }
+    function getTotalPages() {
+      const map = getQuestionPageMapping();
+      if (!map.length) return 1;
+      return Math.max(...map, 1);
+    }
+    function validatePageSequence(mapping) {
+      const pages = new Set(mapping);
+      if (pages.size === 0) return true;
+      const min = Math.min(...pages);
+      const max = Math.max(...pages);
+      if (min !== 1) { showToast("صفحه ۱ نباید خالی باشد.", false); return false; }
+      for (let p = 1; p <= max; p++) {
+        if (!pages.has(p)) { showToast(`صفحات باید متوالی باشند. صفحه ${p} خالی است.`, false); return false; }
+      }
+      return true;
+    }
+    function renderPagingManager() {
+      const questions = getQuestions();
+      const container = document.getElementById('pagingManagerContainer');
+      if (!container) return;
+      if (!questions.length) { container.innerHTML = '<div class="badge">سوالی وجود ندارد</div>'; return; }
+      const mapping = getQuestionPageMapping(), total = getTotalPages();
+      let html = '';
+      for (let p = 1; p <= total; p++) {
+        const idxs = [];
+        mapping.forEach((pg, i) => { if (pg === p) idxs.push(i + 1); });
+        const ranges = []; let st = null, pv = null;
+        idxs.forEach(n => { if (st === null) { st = pv = n; } else if (n === pv + 1) pv = n; else { ranges.push(st === pv ? `${st}` : `${st}-${pv}`); st = pv = n; } });
+        if (st !== null) ranges.push(st === pv ? `${st}` : `${st}-${pv}`);
+        html += `<div class="paging-row"><span class="paging-no">صفحه ${p}</span><span>سوال ${ranges.join(', ')} (${idxs.length} سوال)</span></div>`.replace('<span class="paging-no">صفحه ' + p + '</span><span>سوال', '<span>صفحه ' + p + ': سوال');
+      }
+      container.innerHTML = html;
+    }
+    // قرار دادن یک بازه از سوال‌ها در یک صفحه
+    function applyPageRange(from, to, page) {
+      const n = getQuestions().length;
+      if (!n) { showToast('سوالی وجود ندارد', false); return; }
+      let a = parseInt(from), b = parseInt(to), p = parseInt(page);
+      if ([a, b, p].some(v => !Number.isFinite(v) || v < 1)) { showToast('هر سه عدد را وارد کنید', false); return; }
+      if (a > b) [a, b] = [b, a];
+      if (b > n) { showToast(`حداکثر شماره سوال ${n} است`, false); return; }
+      const map = getQuestionPageMapping().slice();
+      for (let i = a - 1; i < b; i++) map[i] = p;
+      const fixed = compactPageMapping(map);
+      setPaging(fixed);
+      showToast(`سوال‌های ${a} تا ${b} در صفحه ${fixed[a - 1]} قرار گرفتند`);
+      renderAdminQuestions(); renderPagingManager();
+      if (loggedUser && !loggedUser.isAdmin) renderUserQuestions();
+    }
+
+    function loadParentQuestionsForSelect(excludeId = null) {
+      const questions = getQuestions();
+      const select = document.getElementById('parentQuestionSelect');
+      if (!select) return;
+      select.innerHTML = '<option value="">-- انتخاب سوال والد --</option>';
+      questions.forEach(q => {
+        if (q.id !== excludeId) {
+          select.innerHTML += `<option value="${q.id}">${escapeHtml(q.text.substring(0,60))}</option>`;
+        }
+      });
+    }
+    function getDependencyFromForm() {
+      if (!document.getElementById('hasDependencyCheck').checked) return null;
+      const parentId = parseInt(document.getElementById('parentQuestionSelect').value);
+      const trigger = document.getElementById('triggerAnswerInput').value.trim();
+      if (!parentId || !trigger) return null;
+      return { questionId: parentId, triggerAnswer: trigger };
+    }
+
+    function insertQuestionAtPosition(questions, newQuestion, position) {
+      const pos = Math.max(1, Math.min(position, questions.length + 1));
+      const result = [...questions];
+      result.splice(pos - 1, 0, newQuestion);
+      return result;
+    }
+
+    function setupImageUpload() {
+      const dropZone = document.getElementById('dropZone');
+      const fileInput = document.getElementById('fileInput');
+      
+      dropZone.onclick = () => fileInput.click();
+      dropZone.ondragover = e => e.preventDefault();
+      dropZone.ondrop = e => {
+        e.preventDefault();
+        const file = e.dataTransfer.files[0];
+        if (file && file.type.startsWith('image/')) handleImageFile(file);
+      };
+      fileInput.onchange = e => { 
+        if (e.target.files[0]) handleImageFile(e.target.files[0]); 
+      };
+    }
+
+    function handleImageFile(file) {
+      const reader = new FileReader();
+      reader.onload = e => {
+        currentImageDataUrl = e.target.result;
+        const preview = document.getElementById('questionImagePreview');
+        preview.innerHTML = `<img src="${escapeHtml(currentImageDataUrl)}" class="preview-img"><button class="btn-danger" id="removeImageBtn" style="margin-top:8px;">🗑️ حذف تصویر</button>`;
+        document.getElementById('removeImageBtn').onclick = () => {
+          currentImageDataUrl = null;
+          preview.innerHTML = '';
+        };
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function openEditModal(originalQ, onSave) {
+      currentEditingQuestionId = originalQ.id;
+      const modal = document.createElement('div');
+      modal.className = 'modal-overlay';
+      let tempEditOptions = originalQ.options ? [...originalQ.options] : [];
+      let tempImage = originalQ.imageUrl || null;
+
+      function renderEditOptions() {
+        const container = modal.querySelector('#editOptionsContainer');
+        if (!container) return;
+        container.innerHTML = '';
+        tempEditOptions.forEach((opt, idx) => {
+          const row = document.createElement('div');
+          row.className = 'option-editor-row';
+          row.innerHTML = `
+            <input type="text" value="${escapeHtml(opt)}" class="edit-opt-input" data-idx="${idx}" style="flex:2;">
+            <button class="btn-warning save-edit-opt" data-idx="${idx}" style="padding:6px 12px;">💾</button>
+            <button class="btn-danger remove-edit-opt" data-idx="${idx}" style="padding:6px 12px;">🗑️</button>
+            <button class="btn-dark move-up-opt" data-idx="${idx}" style="padding:6px 10px;">⬆️</button>
+            <button class="btn-dark move-down-opt" data-idx="${idx}" style="padding:6px 10px;">⬇️</button>
+          `;
+          container.appendChild(row);
+        });
+        modal.querySelectorAll('.save-edit-opt').forEach(btn => {
+          btn.onclick = () => {
+            const i = parseInt(btn.dataset.idx);
+            const newVal = modal.querySelector(`.edit-opt-input[data-idx="${i}"]`).value.trim();
+            if (newVal) tempEditOptions[i] = newVal;
+            renderEditOptions();
+          };
+        });
+        modal.querySelectorAll('.remove-edit-opt').forEach(btn => {
+          btn.onclick = () => {
+            tempEditOptions.splice(parseInt(btn.dataset.idx), 1);
+            renderEditOptions();
+          };
+        });
+        modal.querySelectorAll('.move-up-opt').forEach(btn => {
+          btn.onclick = () => {
+            const i = parseInt(btn.dataset.idx);
+            if (i > 0) { [tempEditOptions[i-1], tempEditOptions[i]] = [tempEditOptions[i], tempEditOptions[i-1]]; renderEditOptions(); }
+          };
+        });
+        modal.querySelectorAll('.move-down-opt').forEach(btn => {
+          btn.onclick = () => {
+            const i = parseInt(btn.dataset.idx);
+            if (i < tempEditOptions.length - 1) { [tempEditOptions[i], tempEditOptions[i+1]] = [tempEditOptions[i+1], tempEditOptions[i]]; renderEditOptions(); }
+          };
+        });
+      }
+
+      modal.innerHTML = `
+        <div class="edit-modal">
+          <h3 style="color:var(--accent);">✏️ ویرایش سوال</h3>
+          <input type="text" id="editQuestionText" value="${escapeHtml(originalQ.text)}" style="width:100%; margin-bottom:15px;">
+          <div class="subsection-title">🎯 نوع انتخاب:</div>
+          <div class="options-group"><label><input type="radio" name="editSelectionType" value="single" ${originalQ.selectionType==='single'?'checked':''}> تک گزینه</label><label><input type="radio" name="editSelectionType" value="multi" ${originalQ.selectionType==='multi'?'checked':''}> چند گزینه</label></div>
+          <div class="subsection-title">📝 نوع پاسخ:</div>
+          <div class="options-group"><label><input type="radio" name="editAnswerType" value="date" ${originalQ.answerType==='date'?'checked':''}> تاریخ</label><label><input type="radio" name="editAnswerType" value="image" ${originalQ.answerType==='image'?'checked':''}> تصویر</label><label><input type="radio" name="editAnswerType" value="descriptive" ${originalQ.answerType==='descriptive'?'checked':''}> تشریحی</label><label><input type="radio" name="editAnswerType" value="choice" ${originalQ.answerType==='choice'?'checked':''}> گزینه‌ای</label></div>
+          <div class="subsection-title">⚠️ اهمیت:</div>
+          <div class="options-group"><label><input type="radio" name="editRequired" value="required" ${originalQ.isRequired?'checked':''}> اجباری</label><label><input type="radio" name="editRequired" value="optional" ${!originalQ.isRequired?'checked':''}> غیر اجباری</label></div>
+          <div id="editOptionsPanel" style="background:rgba(0,0,0,0.15); border-radius:28px; padding:20px; margin:15px 0; display:${originalQ.answerType==='choice'?'block':'none'}">
+            <div class="subsection-title">📋 گزینه‌ها</div>
+            <div id="editOptionsContainer"></div>
+            <div class="flex-row" style="margin-top:15px;"><input type="text" id="newEditOptionInput" placeholder="گزینه جدید" style="flex:2"><button id="addEditOptionBtn" class="btn-dark">➕ افزودن</button></div>
+          </div>
+          <div><label><input type="checkbox" id="editHasImage" ${tempImage?'checked':''}> 🖼️ تصویر سوال</label></div>
+          <div id="editImageArea" style="margin-top:12px; display:${tempImage?'block':'none'}">${tempImage?`<img src="${escapeHtml(tempImage)}" class="preview-img"><button id="removeEditImageBtn" class="btn-danger">حذف</button>`:''}<input type="file" id="editImageFile" accept="image/*" style="margin-top:8px;"></div>
+          
+          <div id="editDependencySection" style="margin-top:15px; background:rgba(0,0,0,0.15); border-radius:28px; padding:20px;">
+            <label class="option-item"><input type="checkbox" id="editHasDependency"> 🔗 سوال وابسته</label>
+            <div id="editDependencyConfig" style="display:none; margin-top:12px;">
+              <div class="flex-row">
+                <select id="editParentQuestionSelect" style="flex:2;"><option value="">-- سوال والد --</option></select>
+                <input type="text" id="editTriggerAnswerInput" placeholder="پاسخ محرک" style="flex:1;">
+              </div>
+            </div>
+          </div>
+
+          <div class="flex-row" style="margin-top:30px; justify-content:center;">
+            <button id="saveEditBtn" class="btn-success">💾 ذخیره</button>
+            <button id="closeEditModalBtn" class="btn-danger">لغو</button>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+
+      renderEditOptions();
+      const hasDepCheck = modal.querySelector('#editHasDependency');
+      const depConfig = modal.querySelector('#editDependencyConfig');
+      hasDepCheck.checked = !!originalQ.dependency;
+      depConfig.style.display = originalQ.dependency ? 'block' : 'none';
+      if (originalQ.dependency) {
+        const parentSel = modal.querySelector('#editParentQuestionSelect');
+        const questions = getQuestions();
+        parentSel.innerHTML = '<option value="">-- سوال والد --</option>';
+        questions.forEach(q => {
+          if (q.id !== originalQ.id) {
+            parentSel.innerHTML += `<option value="${q.id}">${escapeHtml(q.text.substring(0,60))}</option>`;
+          }
+        });
+        parentSel.value = originalQ.dependency.questionId;
+        modal.querySelector('#editTriggerAnswerInput').value = originalQ.dependency.triggerAnswer;
+      }
+      hasDepCheck.onchange = () => {
+        depConfig.style.display = hasDepCheck.checked ? 'block' : 'none';
+        if (hasDepCheck.checked) {
+          const parentSel = modal.querySelector('#editParentQuestionSelect');
+          parentSel.innerHTML = '<option value="">-- سوال والد --</option>';
+          getQuestions().forEach(q => { if (q.id !== originalQ.id) parentSel.innerHTML += `<option value="${q.id}">${escapeHtml(q.text.substring(0,60))}</option>`; });
+        }
+      };
+
+      modal.querySelector('#saveEditBtn').onclick = () => {
+        const newText = modal.querySelector('#editQuestionText').value.trim();
+        if (!newText) { showToast("متن سوال الزامی", false); return; }
+        const selection = modal.querySelector('input[name="editSelectionType"]:checked').value;
+        const answerType = modal.querySelector('input[name="editAnswerType"]:checked').value;
+        const required = modal.querySelector('input[name="editRequired"]:checked').value === 'required';
+        let options = null;
+        if (answerType === 'choice') {
+          if (tempEditOptions.length < 2) { showToast("حداقل دو گزینه نیاز است", false); return; }
+          options = [...tempEditOptions];
+        }
+        const dependency = (() => {
+          if (!hasDepCheck.checked) return null;
+          const parentId = parseInt(modal.querySelector('#editParentQuestionSelect').value);
+          const trigger = modal.querySelector('#editTriggerAnswerInput').value.trim();
+          if (!parentId || !trigger) return null;
+          return { questionId: parentId, triggerAnswer: trigger };
+        })();
+        onSave({ ...originalQ, text: newText, selectionType: selection, answerType, isRequired: required, options, imageUrl: tempImage, dependency });
+        modal.remove();
+      };
+      modal.querySelector('#closeEditModalBtn').onclick = () => modal.remove();
+      currentEditingQuestionId = null;
+    }
+
+    function renderAdminQuestions() {
+      const qs = getQuestions();
+      const container = document.getElementById('questionsAdminList');
+      if (!qs.length) { container.innerHTML = '<div class="badge">هیچ سوالی نیست</div>'; return; }
+      container.innerHTML = '';
+      const pmap = getQuestionPageMapping();
+      qs.forEach((q, idx) => {
+        if (idx === 0 || pmap[idx] !== pmap[idx - 1]) {
+          const dv = document.createElement('div'); dv.className = 'page-divider';
+          dv.innerHTML = `<span>صفحه ${pmap[idx]}</span>`; container.appendChild(dv);
+        }
+        const div = document.createElement('div');
+        div.className = 'question-item';
+        div.innerHTML = `
+          <div class="flex-row" style="justify-content:space-between;">
+            <strong>${idx+1}. ${escapeHtml(q.text)}</strong>
+            <div>
+              <span class="badge">${q.selectionType==='single'?'تک':'چند'} گزینه</span>
+              <span class="badge">${q.answerType==='date'?'تاریخ':q.answerType==='image'?'تصویر':q.answerType==='descriptive'?'تشریحی':'گزینه‌ای'}</span>
+              <span class="badge">${q.isRequired?'اجباری':'اختیاری'}</span>
+              ${q.dependency ? '<span class="badge" style="background:rgba(236,72,153,0.3);">🔗 شرطی</span>' : ''}
+            </div>
+          </div>
+          ${q.options ? `<div>گزینه‌ها: ${q.options.map(o => escapeHtml(o)).join(' , ')}</div>` : ''}
+          ${q.imageUrl ? `<img src="${escapeHtml(q.imageUrl)}" class="preview-img">` : ''}
+          <div class="flex-row" style="margin-top:12px;">
+            <button class="btn-dark move-up" data-idx="${idx}">⬆️</button>
+            <button class="btn-dark move-down" data-idx="${idx}">⬇️</button>
+            <button class="btn-warning edit-q" data-id="${q.id}">✏️</button>
+            <button class="btn-danger del-q" data-idx="${idx}">🗑️</button>
+            <label class="pg-chip">📄 صفحه <input type="number" min="1" class="q-page-input" data-idx="${idx}" value="${pmap[idx]}"></label>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+      container.querySelectorAll('.q-page-input').forEach(inp => {
+        inp.onchange = () => applyPageRange(parseInt(inp.dataset.idx) + 1, parseInt(inp.dataset.idx) + 1, inp.value);
+      });
+      document.querySelectorAll('.move-up').forEach(btn => {
+        btn.onclick = () => {
+          let i = parseInt(btn.dataset.idx);
+          if (i > 0) {
+            let qs2 = getQuestions();
+            [qs2[i-1], qs2[i]] = [qs2[i], qs2[i-1]];
+            setQuestions(qs2);
+            let map = getQuestionPageMapping();
+            [map[i-1], map[i]] = [map[i], map[i-1]];
+            setPaging(map);
+            renderAdminQuestions();
+            renderPagingManager();
+          }
+        };
+      });
+      document.querySelectorAll('.move-down').forEach(btn => {
+        btn.onclick = () => {
+          let i = parseInt(btn.dataset.idx);
+          let qs2 = getQuestions();
+          if (i < qs2.length-1) {
+            [qs2[i], qs2[i+1]] = [qs2[i+1], qs2[i]];
+            setQuestions(qs2);
+            let map = getQuestionPageMapping();
+            [map[i], map[i+1]] = [map[i+1], map[i]];
+            setPaging(map);
+            renderAdminQuestions();
+            renderPagingManager();
+          }
+        };
+      });
+      document.querySelectorAll('.del-q').forEach(btn => {
+        btn.onclick = () => {
+          if (confirm("حذف سوال؟")) {
+            let i = parseInt(btn.dataset.idx);
+            let qs2 = getQuestions();
+            qs2.splice(i, 1);
+            setQuestions(qs2);
+            let newMap = getQuestionPageMapping().filter((_, idx) => idx !== i);
+            newMap = compactPageMapping(newMap);
+            setPaging(newMap);
+            renderAdminQuestions();
+            renderPagingManager();
+            showToast("سوال حذف شد");
+          }
+        };
+      });
+      document.querySelectorAll('.edit-q').forEach(btn => {
+        btn.onclick = () => {
+          const qId = parseInt(btn.dataset.id);
+          const q = getQuestions().find(q => q.id === qId);
+          if (q) openEditModal(q, updated => {
+            const idx = getQuestions().findIndex(q => q.id === qId);
+            if (idx !== -1) {
+              const qs = getQuestions();
+              qs[idx] = updated;
+              setQuestions(qs);
+              renderAdminQuestions();
+              renderPagingManager();
+              showToast("سوال ویرایش شد");
+            }
+          });
+        };
+      });
+    }
+
+    function banUser(username) {
+      if (username === MAIN_ADMIN) { showToast("ادمین اصلی بن نمی‌شود", false); return; }
+      const banned = getBanned();
+      if (!banned.includes(username)) banned.push(username);
+      setBanned(banned);
+      if (loggedUser?.username === username) logout();
+      renderUsersTable();
+      renderUsersAnswersList();
+      showToast(`کاربر ${username} بن شد`);
+    }
+    function unbanUser(username) {
+      setBanned(getBanned().filter(b => b !== username));
+      renderUsersTable();
+      renderUsersAnswersList();
+      showToast(`بن ${username} برداشته شد`);
+    }
+    function deleteUser(username) {
+      if (username === MAIN_ADMIN) { showToast("ادمین اصلی حذف نمی‌شود", false); return; }
+      if (confirm(`حذف ${username}؟`)) {
+        saveUsers(getUsers().filter(u => u.username !== username));
+        setAnswers(getAnswers().filter(a => a.username !== username));
+        setBanned(getBanned().filter(b => b !== username));
+        if (loggedUser?.username === username) logout();
+        renderUsersTable();
+        renderUsersAnswersList();
+        showToast(`کاربر ${username} حذف شد`);
+      }
+    }
+    function toggleAdmin(username) {
+      if (username === MAIN_ADMIN) { showToast("نقش ادمین اصلی تغییر نمی‌کند", false); return; }
+      const users = getUsers();
+      const user = users.find(u => u.username === username);
+      if (user) {
+        user.isAdmin = !user.isAdmin;
+        saveUsers(users);
+        renderUsersTable();
+        renderUsersAnswersList();
+        showToast(`نقش ${username} تغییر کرد`);
+      }
+    }
+    function approveUser(username) {
+      const p = getPending().find(p => p.username === username);
+      if (!p) return;
+      const users = getUsers();
+      const { requestDate, ...cred } = p;
+      users.push({ ...cred, isAdmin: false });
+      saveUsers(users);
+      savePending(getPending().filter(p => p.username !== username));
+      renderPendingRequests();
+      renderUsersTable();
+      renderUsersAnswersList();
+    }
+    function rejectUser(username) {
+      savePending(getPending().filter(p => p.username !== username));
+      renderPendingRequests();
+    }
+
+    function renderUsersTable(searchTerm = '') {
+      if (!loggedUser?.isAdmin) return;
+      const users = getUsers().filter(u => !searchTerm || u.username.includes(searchTerm));
+      const banned = getBanned();
+      const tbody = document.querySelector('#usersTable tbody');
+      tbody.innerHTML = '';
+      users.forEach(user => {
+        const isBanned = banned.includes(user.username);
+        const isMain = user.username === MAIN_ADMIN;
+        const row = tbody.insertRow();
+        row.insertCell(0).innerHTML = escapeHtml(user.username);
+        row.insertCell(1).innerHTML = user.isAdmin ? '<span class="badge">👑 ادمین</span>' : '<span class="badge">👤 کاربر</span>';
+        row.insertCell(2).innerHTML = isBanned ? '<span style="color:#f87171;">⛔ بن</span>' : '<span style="color:#86efac;">✅ فعال</span>';
+        const act = row.insertCell(3);
+        act.innerHTML = `<div class="flex-row" style="gap:8px;">
+          ${!isBanned ? `<button class="btn-danger ban-btn" data-user="${escapeHtml(user.username)}" ${isMain?'disabled':''}>⛔ بن</button>` : `<button class="btn-success unban-btn" data-user="${escapeHtml(user.username)}">🔓 رفع بن</button>`}
+          <button class="btn-warning admin-btn" data-user="${escapeHtml(user.username)}" ${isMain?'disabled':''}>${user.isAdmin?'👤 حذف ادمین':'👑 اعطای ادمین'}</button>
+          <button class="btn-danger delete-user-btn" data-user="${escapeHtml(user.username)}" ${isMain?'disabled':''}>🗑️ حذف</button>
+        </div>`;
+      });
+      document.querySelectorAll('.ban-btn').forEach(b => b.onclick = () => banUser(b.dataset.user));
+      document.querySelectorAll('.unban-btn').forEach(b => b.onclick = () => unbanUser(b.dataset.user));
+      document.querySelectorAll('.admin-btn').forEach(b => b.onclick = () => toggleAdmin(b.dataset.user));
+      document.querySelectorAll('.delete-user-btn').forEach(b => b.onclick = () => deleteUser(b.dataset.user));
+    }
+
+    function deleteAnswer(username, submissionNumber, questionId) {
+      if (!confirm('حذف این پاسخ؟')) return;
+      let answers = getAnswers();
+      answers = answers.filter(a => !(a.username === username && a.submissionNumber === submissionNumber && a.questionId === questionId));
+      setAnswers(answers);
+      renderUsersAnswersList();
+      searchSubmissions(document.getElementById('submissionSearchInput').value);
+      showToast('پاسخ حذف شد');
+    }
+    function deleteSubmission(username, submissionNumber) {
+      if (!confirm('حذف کامل این ثبت؟')) return;
+      let answers = getAnswers();
+      answers = answers.filter(a => !(a.username === username && a.submissionNumber === submissionNumber));
+      setAnswers(answers);
+      renderUsersAnswersList();
+      searchSubmissions(document.getElementById('submissionSearchInput').value);
+      showToast('کل ثبت حذف شد');
+    }
+    function openEditAnswerModal(ans) {
+      const modal = document.createElement('div');
+      modal.className = 'modal-overlay';
+      const isImage = ans.answer?.startsWith('data:image');
+      modal.innerHTML = `
+        <div class="edit-modal" style="max-width:600px;">
+          <h3>✏️ ویرایش پاسخ</h3>
+          <p><strong>کاربر:</strong> ${escapeHtml(ans.username)}</p>
+          <p><strong>سوال:</strong> ${escapeHtml(ans.questionText)}</p>
+          ${isImage ? `<img src="${escapeHtml(ans.answer)}" style="max-width:300px;">` : ''}
+          <div>${isImage ? '<input type="file" id="editAnswerImage">' : `<textarea id="editAnswerText" rows="4">${escapeHtml(ans.answer||'')}</textarea>`}</div>
+          <button id="saveEditAnswerBtn" class="btn-success">💾 ذخیره</button>
+          <button id="closeEditAnswerBtn" class="btn-danger">لغو</button>
+        </div>`;
+      document.body.appendChild(modal);
+      let newImg = null;
+      if (isImage) {
+        modal.querySelector('#editAnswerImage').onchange = e => {
+          if (e.target.files[0]) {
+            const reader = new FileReader();
+            reader.onload = ev => { newImg = ev.target.result; modal.querySelector('img').src = newImg; };
+            reader.readAsDataURL(e.target.files[0]);
+          }
+        };
+      }
+      modal.querySelector('#saveEditAnswerBtn').onclick = () => {
+        const newAnswer = isImage ? (newImg || ans.answer) : modal.querySelector('#editAnswerText').value.trim();
+        const answers = getAnswers();
+        const idx = answers.findIndex(a => a.username === ans.username && a.submissionNumber === ans.submissionNumber && a.questionId === ans.questionId);
+        if (idx !== -1) {
+          answers[idx].answer = newAnswer;
+          answers[idx].timestamp = new Date().toLocaleString('fa-IR');
+          setAnswers(answers);
+          renderUsersAnswersList();
+          searchSubmissions(document.getElementById('submissionSearchInput').value);
+          showToast('پاسخ ویرایش شد');
+        }
+        modal.remove();
+      };
+      modal.querySelector('#closeEditAnswerBtn').onclick = () => modal.remove();
+    }
+    function changeSubmissionLabel(username, submissionNumber, currentLabel) {
+      const newLabel = prompt('نام جدید:', currentLabel || submissionNumber);
+      if (newLabel === null) return;
+      const label = newLabel.trim() || String(submissionNumber);
+      const answers = getAnswers();
+      answers.forEach(a => {
+        if (a.username === username && a.submissionNumber === submissionNumber) a.submissionLabel = label;
+      });
+      setAnswers(answers);
+      renderUsersAnswersList();
+      searchSubmissions(document.getElementById('submissionSearchInput').value);
+      showToast('نام ثبت به‌روز شد');
+    }
+    function viewSubmissionDetails(username, submissionNumber) {
+      const answers = getAnswers().filter(a => a.username === username && a.submissionNumber === submissionNumber);
+      if (!answers.length) return;
+      const label = answers[0].submissionLabel || submissionNumber;
+      const modal = document.createElement('div');
+      modal.className = 'modal-overlay';
+      modal.innerHTML = `
+        <div class="edit-modal" style="max-width:700px;">
+          <h3>📋 جزئیات ثبت: ${escapeHtml(label)}</h3>
+          <p><strong>کاربر:</strong> ${escapeHtml(username)}</p>
+          ${answers.map(ans => {
+            const disp = ans.answer?.startsWith('data:image') ? `<img src="${escapeHtml(ans.answer)}" class="preview-img">` : escapeHtml(ans.answer||'');
+            return `<div class="answer-item"><strong>${escapeHtml(ans.questionText)}</strong><br>${disp}
+              <div class="flex-row" style="justify-content:flex-end;">
+                <button class="btn-warning edit-ans-detail" data-qid="${escapeHtml(ans.questionId)}">✏️</button>
+                <button class="btn-danger delete-ans-detail" data-qid="${escapeHtml(ans.questionId)}">🗑️</button>
+                <div class="export-group">
+                  <button class="pdf-btn" data-username="${escapeHtml(username)}" data-submission="${escapeHtml(submissionNumber)}">📄 PDF</button>
+                  <button class="excel-btn" data-username="${escapeHtml(username)}" data-submission="${escapeHtml(submissionNumber)}">📊 Excel</button>
+                  <button class="word-btn" data-username="${escapeHtml(username)}" data-submission="${escapeHtml(submissionNumber)}">📝 Word</button>
+                </div>
+              </div></div>`;
+          }).join('')}
+          <button id="closeDetailsBtn" class="btn-dark" style="width:100%;">بستن</button>
+        </div>`;
+      document.body.appendChild(modal);
+      
+      modal.querySelector('#closeDetailsBtn').onclick = () => modal.remove();
+      
+      modal.querySelectorAll('.pdf-btn').forEach(b => {
+        b.onclick = () => {
+          modal.remove();
+          generatePDF(b.dataset.username, parseInt(b.dataset.submission));
+        };
+      });
+      
+      modal.querySelectorAll('.excel-btn').forEach(b => {
+        b.onclick = () => {
+          modal.remove();
+          generateExcel(b.dataset.username, parseInt(b.dataset.submission));
+        };
+      });
+      modal.querySelectorAll('.word-btn').forEach(b => {
+        b.onclick = () => {
+          modal.remove();
+          generateWord(b.dataset.username, parseInt(b.dataset.submission));
+        };
+      });
+      
+      modal.querySelectorAll('.edit-ans-detail').forEach(b => b.onclick = () => {
+        const ans = answers.find(a => a.questionId === parseInt(b.dataset.qid));
+        if (ans) openEditAnswerModal(ans);
+      });
+      modal.querySelectorAll('.delete-ans-detail').forEach(b => b.onclick = () => {
+        deleteAnswer(username, submissionNumber, parseInt(b.dataset.qid));
+        modal.remove();
+        viewSubmissionDetails(username, submissionNumber);
+      });
+    }
+
+    function searchSubmissions(query) {
+      const container = document.getElementById('submissionSearchResults');
+      if (!container) return;
+      if (!query.trim()) { container.innerHTML = ''; return; }
+      const allAnswers = getAnswers();
+      const grouped = {};
+      allAnswers.forEach(a => {
+        const label = (a.submissionLabel || a.submissionNumber).toString();
+        if (label.includes(query.trim())) {
+          const key = `${a.username}|||${a.submissionNumber}`;
+          if (!grouped[key]) grouped[key] = {
+            username: a.username,
+            submissionNumber: a.submissionNumber,
+            label: label,
+            answers: [],
+            timestamp: a.timestamp
+          };
+          grouped[key].answers.push(a);
+          if (new Date(a.timestamp) > new Date(grouped[key].timestamp)) grouped[key].timestamp = a.timestamp;
+        }
+      });
+      let html = '';
+      Object.values(grouped).forEach(group => {
+        html += `
+          <div class="search-card flex-row" style="justify-content:space-between; align-items:center;">
+            <div>
+              <strong>📝 ${escapeHtml(group.label)}</strong>
+              <span class="badge">👤 ${escapeHtml(group.username)}</span>
+              <span class="badge">${group.answers.length} پاسخ</span>
+              <span class="badge">آخرین: ${group.timestamp}</span>
+            </div>
+            <div class="flex-row" style="gap:10px;">
+              <button class="btn-warning edit-label-search" data-username="${escapeHtml(group.username)}" data-submission="${escapeHtml(group.submissionNumber)}" data-label="${escapeHtml(group.label)}">✏️ ویرایش نام</button>
+              <button class="btn-dark view-details-search" data-username="${escapeHtml(group.username)}" data-submission="${escapeHtml(group.submissionNumber)}">👁️ مشاهده جزئیات</button>
+              <button class="btn-danger delete-submission-search" data-username="${escapeHtml(group.username)}" data-submission="${escapeHtml(group.submissionNumber)}">🗑️ حذف کل ثبت</button>
+              <div class="export-group">
+                <button class="pdf-btn" data-username="${escapeHtml(group.username)}" data-submission="${escapeHtml(group.submissionNumber)}">📄 PDF</button>
+                <button class="excel-btn" data-username="${escapeHtml(group.username)}" data-submission="${escapeHtml(group.submissionNumber)}">📊 Excel</button>
+                <button class="word-btn" data-username="${escapeHtml(group.username)}" data-submission="${escapeHtml(group.submissionNumber)}">📝 Word</button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+      container.innerHTML = html || '<div class="badge">نتیجه‌ای یافت نشد</div>';
+    }
+
+    function renderUsersAnswersList() {
+      if (!loggedUser?.isAdmin) return;
+      const users = getUsers().filter(u => u.username !== MAIN_ADMIN);
+      const allAnswers = getAnswers();
+      const lastTime = getLastAnswerTime();
+      const container = document.getElementById('usersAnswersList');
+      container.innerHTML = '';
+      users.forEach(user => {
+        const userAnswers = allAnswers.filter(a => a.username === user.username);
+        const hasNew = (lastTime[user.username] || 0) < (userAnswers.length ? new Date(userAnswers[userAnswers.length-1]?.timestamp).getTime() : 0);
+        const accordion = document.createElement('div');
+        accordion.className = 'user-accordion';
+        const header = document.createElement('div');
+        header.className = 'user-accordion-header';
+        header.setAttribute('data-username', user.username);
+        header.innerHTML = `<div style="display:flex;align-items:center;gap:12px;">${hasNew ? '<span class="green-dot"></span>' : ''}<strong>📁 ${escapeHtml(user.username)}</strong></div><div><span class="badge">${userAnswers.length} پاسخ</span><span class="badge">آخرین: ${userAnswers.length ? userAnswers[userAnswers.length-1].timestamp : 'بدون پاسخ'}</span><span style="margin-right:12px;">▼</span></div>`;
+        const content = document.createElement('div');
+        content.className = 'user-answers-content';
+        content.id = `answers-${user.username.replace(/[^a-zA-Z0-9]/g, '_')}`;
+        const grouped = {};
+        userAnswers.forEach(ans => {
+          if (!grouped[ans.submissionNumber]) grouped[ans.submissionNumber] = [];
+          grouped[ans.submissionNumber].push(ans);
+        });
+        let subsHtml = '';
+        Object.keys(grouped).sort((a, b) => parseInt(b) - parseInt(a)).forEach(sub => {
+          const subNum = parseInt(sub);
+          const label = grouped[sub][0].submissionLabel || sub;
+          subsHtml += `<div class="submission-group">
+            <div class="flex-row" style="justify-content:space-between; align-items:center;">
+              <strong>📝 ثبت: ${escapeHtml(label)}</strong>
+              <div class="flex-row" style="gap:8px;">
+                <span class="badge">زمان: ${grouped[sub][0].timestamp}</span>
+                <button class="btn-warning edit-label-btn" data-username="${escapeHtml(user.username)}" data-submission="${escapeHtml(subNum)}" data-label="${escapeHtml(label)}">✏️ ویرایش نام</button>
+                <div class="export-group">
+                  <button class="pdf-btn" data-username="${escapeHtml(user.username)}" data-submission="${escapeHtml(subNum)}">📄 PDF</button>
+                  <button class="excel-btn" data-username="${escapeHtml(user.username)}" data-submission="${escapeHtml(subNum)}">📊 Excel</button>
+                  <button class="word-btn" data-username="${escapeHtml(user.username)}" data-submission="${escapeHtml(subNum)}">📝 Word</button>
+                </div>
+              </div>
+            </div>`;
+          grouped[sub].forEach(ans => {
+            const disp = ans.answer?.startsWith('data:image') ? `<img src="${escapeHtml(ans.answer)}" class="preview-img" style="max-height:120px;">` : escapeHtml(ans.answer || '');
+            subsHtml += `<div class="answer-item" data-username="${escapeHtml(ans.username)}" data-submission="${escapeHtml(ans.submissionNumber)}" data-qid="${escapeHtml(ans.questionId)}">
+              <div><strong>سوال:</strong> ${escapeHtml(ans.questionText)}</div>
+              <div style="margin-top:8px;"><strong>پاسخ:</strong> ${disp}</div>
+              <div class="flex-row" style="margin-top:10px; justify-content:flex-end;">
+                <button class="btn-warning edit-answer-btn" style="padding:6px 12px;">✏️ ویرایش</button>
+                <button class="btn-danger delete-answer-btn" style="padding:6px 12px;">🗑️ حذف</button>
+              </div>
+            </div>`;
+          });
+          subsHtml += `</div>`;
+        });
+        content.innerHTML = subsHtml || '<div class="badge">پاسخی ثبت نشده</div>';
+        header.onclick = () => {
+          const active = header.classList.contains('active');
+          document.querySelectorAll('.user-accordion-header.active').forEach(h => {
+            h.classList.remove('active');
+            const tid = h.getAttribute('data-username');
+            if (tid) document.getElementById(`answers-${tid.replace(/[^a-zA-Z0-9]/g, '_')}`)?.classList.remove('show');
+          });
+          if (!active) { header.classList.add('active'); content.classList.add('show'); }
+        };
+        accordion.appendChild(header);
+        accordion.appendChild(content);
+        container.appendChild(accordion);
+      });
+      const newLast = {};
+      allAnswers.forEach(ans => {
+        const t = new Date(ans.timestamp).getTime();
+        if (!newLast[ans.username] || t > newLast[ans.username]) newLast[ans.username] = t;
+      });
+      setLastAnswerTime(newLast);
+    }
+
+    // ====== توابع کاربر ======
+    function updateConditionalVisibility() {
+      const allQ = getQuestions();
+      const questionEls = document.querySelectorAll('.question-item');
+      if (!questionEls.length) return;
+      let visibility = {};
+      allQ.forEach(q => visibility[q.id] = true);
+      allQ.forEach(q => { if (q.dependency) visibility[q.id] = false; });
+
+      let changed = true;
+      while (changed) {
+        changed = false;
+        allQ.forEach(q => {
+          if (!q.dependency) return;
+          const parentId = q.dependency.questionId;
+          const trigger = q.dependency.triggerAnswer;
+          if (!visibility[parentId]) return;
+          const parentAnswer = currentAnswers[parentId] || '';
+          if (parentAnswer === '') return;
+          let answerValue = parentAnswer;
+          if (typeof answerValue === 'string' && answerValue.startsWith('[')) {
+            try { answerValue = JSON.parse(answerValue); } catch(e) {}
+          }
+          let matches = false;
+          if (Array.isArray(answerValue)) {
+            matches = answerValue.includes(trigger);
+          } else {
+            matches = (answerValue == trigger);
+          }
+          if (matches && !visibility[q.id]) {
+            visibility[q.id] = true;
+            changed = true;
+          } else if (!matches && visibility[q.id]) {
+            visibility[q.id] = false;
+            clearAnswerRecursive(q.id);
+            changed = true;
+          }
+        });
+      }
+
+      questionEls.forEach(el => {
+        const qid = parseInt(el.dataset.qid);
+        if (visibility[qid] === false) el.classList.add('hidden-question');
+        else el.classList.remove('hidden-question');
+      });
+    }
+    function clearAnswerRecursive(qid) {
+      currentAnswers[qid] = '';
+      getQuestions().forEach(q => {
+        if (q.dependency && q.dependency.questionId === qid) clearAnswerRecursive(q.id);
+      });
+    }
+
+    function renderUserQuestions() {
+      const totalPages = getTotalPages();
+      const pageQuestions = getQuestionsOfPage(userCurrentPage);
+      document.getElementById('currentPageNum').innerText = userCurrentPage;
+      document.getElementById('totalPagesNum').innerText = totalPages;
+      document.getElementById('pageIndicator').innerHTML = `صفحه ${userCurrentPage} از ${totalPages}`;
+      const container = document.getElementById('questionsUserContainer');
+      if (!pageQuestions.length) { container.innerHTML = '<div class="badge">سوالی در این صفحه نیست</div>'; return; }
+      container.innerHTML = '';
+      pageQuestions.forEach((q, idx) => {
+        const saved = currentAnswers[q.id] || '';
+        let inputHtml = '';
+        if (q.answerType === 'choice' && q.options) {
+          if (q.selectionType === 'single') {
+            inputHtml = `<div class="flex-col" style="margin-top:12px;">${q.options.map(opt => `<label class="option-item"><input type="radio" name="q${q.id}" value="${escapeHtml(opt)}" ${saved===opt?'checked':''}> ${escapeHtml(opt)}</label>`).join('')}</div>`;
+          } else {
+            const selected = saved ? JSON.parse(saved) : [];
+            inputHtml = `<div class="flex-col" style="margin-top:12px;">${q.options.map(opt => `<label class="option-item"><input type="checkbox" data-qid="${escapeHtml(q.id)}" value="${escapeHtml(opt)}" ${selected.includes(opt)?'checked':''}> ${escapeHtml(opt)}</label>`).join('')}</div>`;
+          }
+        } else if (q.answerType === 'date') inputHtml = `<input type="date" class="user-date" data-qid="${escapeHtml(q.id)}" value="${escapeHtml(saved)}">`;
+        else if (q.answerType === 'image') inputHtml = `<div class="user-image-zone drop-zone" data-qid="${escapeHtml(q.id)}">📸 کلیک برای آپلود${saved?`<br><img src="${escapeHtml(saved)}" class="preview-img">`:''}</div>`;
+        else if (q.answerType === 'descriptive') inputHtml = `<textarea class="user-text" data-qid="${escapeHtml(q.id)}" rows="3" placeholder="پاسخ تشریحی...">${escapeHtml(saved)}</textarea>`;
+        
+        const div = document.createElement('div');
+        div.className = 'question-item';
+        div.dataset.qid = q.id;
+        div.innerHTML = `<strong>${idx+1}. ${escapeHtml(q.text)}</strong> ${q.isRequired?'<span class="badge" style="background:#ef444430;">اجباری</span>':''}${q.imageUrl?`<img src="${escapeHtml(q.imageUrl)}" class="preview-img">`:''}${inputHtml}`;
+        container.appendChild(div);
+      });
+      attachUserEvents();
+      updateConditionalVisibility();
+    }
+
+    function attachUserEvents() {
+      document.querySelectorAll('.user-text, .user-date').forEach(el => {
+        el.onchange = function() {
+          currentAnswers[parseInt(this.dataset.qid)] = this.value;
+          updateConditionalVisibility();
+        };
+      });
+      document.querySelectorAll('input[type="radio"]').forEach(rd => {
+        rd.onchange = function() {
+          const qid = parseInt(this.name.split('q')[1]);
+          currentAnswers[qid] = this.value;
+          updateConditionalVisibility();
+        };
+      });
+      document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.onchange = function() {
+          const qid = parseInt(this.dataset.qid);
+          const selected = Array.from(document.querySelectorAll(`input[type="checkbox"][data-qid="${escapeHtml(qid)}"]:checked`)).map(c => c.value);
+          currentAnswers[qid] = JSON.stringify(selected);
+          updateConditionalVisibility();
+        };
+      });
+      document.querySelectorAll('.user-image-zone').forEach(zone => {
+        zone.onclick = () => {
+          const qid = parseInt(zone.dataset.qid);
+          const inp = document.createElement('input');
+          inp.type = 'file'; inp.accept = 'image/*';
+          inp.onchange = e => {
+            if (e.target.files[0]) {
+              const reader = new FileReader();
+              reader.onload = ev => {
+                currentAnswers[qid] = ev.target.result;
+                renderUserQuestions();
+                updateConditionalVisibility();
+              };
+              reader.readAsDataURL(e.target.files[0]);
+            }
+          };
+          inp.click();
+        };
+      });
+    }
+
+    function showReviewModal() {
+      const allQ = getQuestions();
+      const visibleIds = [];
+      document.querySelectorAll('.question-item:not(.hidden-question)').forEach(el => visibleIds.push(parseInt(el.dataset.qid)));
+
+      const missingQuestions = [];
+      const missingElements = [];
+      for (let q of allQ) {
+        if (!visibleIds.includes(q.id)) continue;
+        const ans = currentAnswers[q.id] || '';
+        if (q.isRequired && (!ans || ans === '')) {
+          missingQuestions.push(q.text);
+          const el = document.querySelector(`.question-item[data-qid="${escapeHtml(q.id)}"]`);
+          if (el) missingElements.push(el);
+        }
+      }
+
+      if (missingQuestions.length) {
+        missingElements.forEach(el => {
+          el.classList.add('missing-required');
+          setTimeout(() => el.classList.remove('missing-required'), 2000);
+        });
+        if (missingElements[0]) {
+          missingElements[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        showToast(`لطفا سوالات اجباری را تکمیل کنید: ${missingQuestions.join('، ')}`, false);
+        return;
+      }
+
+      let answersHtml = '';
+      for (let q of allQ) {
+        if (!visibleIds.includes(q.id)) continue;
+        const ans = currentAnswers[q.id] || '';
+        let disp = '';
+        if (!ans) disp = '<span style="color:#f87171;">⚠️ پاسخ داده نشده</span>';
+        else if (q.answerType === 'image' && ans.startsWith('data:image')) disp = '📸 تصویر آپلود شده';
+        else if (q.answerType === 'choice' && q.selectionType === 'multi') { try { disp = JSON.parse(ans).join(' , '); } catch(e) { disp = ans; } }
+        else disp = escapeHtml(ans);
+        answersHtml += `<div class="answer-item"><strong>${escapeHtml(q.text)}</strong><br><span style="color:var(--accent);">پاسخ شما:</span> ${disp}</div>`;
+      }
+      const modal = document.createElement('div');
+      modal.className = 'modal-overlay';
+      modal.innerHTML = `
+        <div style="max-width:700px; width:90%; max-height:85vh; overflow-y:auto; background:var(--card-bg); backdrop-filter:blur(20px); border-radius:38px; padding:30px;">
+          <h3 style="color:var(--accent);">📋 مرور پاسخ‌ها</h3>
+          <div style="margin:15px 0;">
+            <label style="font-weight:bold;">📌 نام این ثبت (دلخواه):</label>
+            <input type="text" id="submissionLabelInput" placeholder="مثلاً پروژه فروردین" style="width:100%; margin-top:8px;">
+          </div>
+          <div style="max-height:50vh; overflow-y:auto;">${answersHtml}</div>
+          <div class="flex-row" style="margin-top:25px; justify-content:center;">
+            <button id="confirmSubmitBtn" class="btn-success">✅ تایید نهایی</button>
+            <button id="cancelSubmitBtn" class="btn-danger">✏️ بازگشت</button>
+          </div>
+        </div>`;
+      document.body.appendChild(modal);
+      document.getElementById('confirmSubmitBtn').onclick = () => {
+        const label = document.getElementById('submissionLabelInput').value.trim();
+        finalSubmitAnswers(label);
+        modal.remove();
+      };
+      document.getElementById('cancelSubmitBtn').onclick = () => modal.remove();
+    }
+
+    function finalSubmitAnswers(customLabel) {
+      const visibleIds = [];
+      document.querySelectorAll('.question-item:not(.hidden-question)').forEach(el => visibleIds.push(parseInt(el.dataset.qid)));
+      const counter = getSubmissionCounter();
+      const userCounter = (counter[loggedUser.username] || 0) + 1;
+      counter[loggedUser.username] = userCounter;
+      setSubmissionCounter(counter);
+      const label = customLabel || String(userCounter);
+      const allQ = getQuestions();
+      for (let qid of visibleIds) {
+        const ans = currentAnswers[qid];
+        if (ans && ans !== '') {
+          const q = allQ.find(q => q.id === qid);
+          const answers = getAnswers();
+          answers.push({
+            username: loggedUser.username,
+            submissionNumber: userCounter,
+            submissionLabel: label,
+            questionId: qid,
+            questionText: q.text,
+            answer: ans,
+            timestamp: new Date().toLocaleString('fa-IR')
+          });
+          setAnswers(answers);
+        }
+      }
+      currentAnswers = {};
+      showToast(`پاسخ‌ها با نام "${label}" ثبت شد`);
+      renderUserQuestions();
+      if (loggedUser?.isAdmin) renderUsersAnswersList();
+    }
+
+    // ====== ورود و ثبت‌نام ======
+    // رمزها فقط به‌صورت هش (PBKDF2-SHA256 + نمک تصادفی) ذخیره می‌شوند؛ هیچ رمز متنیِ خام نگه داشته نمی‌شود.
+    const PBKDF2_ITER = 210000;
+    const SESSION_MS = 8 * 60 * 60 * 1000;
+    const USERNAME_RE = /^[\p{L}\p{N}_.\-]{3,32}$/u;
+    const MIN_PASS = 8, MAX_PASS = 128;
+    const GUARD_KEY = 'qa_login_guard';
+    const _enc = new TextEncoder();
+    const toB64 = buf => { let s = ''; new Uint8Array(buf).forEach(b => s += String.fromCharCode(b)); return btoa(s); };
+    const fromB64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+
+    async function derive(password, saltBytes, iter) {
+      if (!(window.crypto && crypto.subtle)) throw new Error('NO_CRYPTO');
+      const key = await crypto.subtle.importKey('raw', _enc.encode(password), 'PBKDF2', false, ['deriveBits']);
+      return toB64(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: saltBytes, iterations: iter }, key, 256));
+    }
+    async function makeCred(password) {
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      return { salt: toB64(salt), iter: PBKDF2_ITER, hash: await derive(password, salt, PBKDF2_ITER) };
+    }
+    function safeEq(a, b) {                      // مقایسهٔ زمان‌ثابت
+      a = String(a); b = String(b);
+      let d = a.length ^ b.length;
+      for (let i = 0; i < Math.max(a.length, b.length); i++) d |= (a.charCodeAt(i) || 0) ^ (b.charCodeAt(i) || 0);
+      return d === 0;
+    }
+    async function checkPassword(user, password) {
+      if (user && user.hash && user.salt) return safeEq(await derive(password, fromB64(user.salt), user.iter || PBKDF2_ITER), user.hash);
+      if (user && typeof user.password === 'string') return safeEq(user.password, password);   // حساب قدیمی (تا زمان ارتقا)
+      await derive(password, new Uint8Array(16), PBKDF2_ITER);                                  // زمان مشابه برای کاربر ناموجود
+      return false;
+    }
+    function validateNewPassword(pw, username) {
+      if (pw.length < MIN_PASS) return 'رمز عبور باید حداقل ۸ کاراکتر باشد';
+      if (pw.length > MAX_PASS) return 'رمز عبور بیش از حد طولانی است';
+      if (username && pw.toLowerCase() === username.toLowerCase()) return 'رمز عبور نباید با نام کاربری یکسان باشد';
+      if (/^(.)\1+$/.test(pw) || ['12345678', '123456789', 'password', 'qwertyui', 'm1212m1212'].includes(pw.toLowerCase())) return 'رمز عبور بسیار ساده است';
+      return null;
+    }
+
+    // محدودیت تلاش ناموفق (کندکردن حدس رمز): هر نام کاربری ۵ بار، کل برنامه ۱۲ بار؛ سپس قفل با زمان فزاینده
+    function guardAll() { try { return JSON.parse(localStorage.getItem(GUARD_KEY)) || {}; } catch (e) { return {}; } }
+    function guardLeft(key) { const g = guardAll()[key]; return g && g.until > Date.now() ? Math.ceil((g.until - Date.now()) / 1000) : 0; }
+    function guardFail(key, limit) {
+      const all = guardAll(); const g = all[key] || { n: 0, until: 0 };
+      g.n++;
+      if (g.n >= limit) g.until = Date.now() + Math.min(15 * 60 * 1000, 15000 * Math.pow(2, g.n - limit));
+      all[key] = g; localStorage.setItem(GUARD_KEY, JSON.stringify(all));
+    }
+    function guardClear(key) { const all = guardAll(); delete all[key]; localStorage.setItem(GUARD_KEY, JSON.stringify(all)); }
+    const lockMsg = s => `تلاش‌های ناموفق زیاد بود. ${s} ثانیه دیگر دوباره تلاش کنید.`;
+    const cryptoErr = e => e && e.message === 'NO_CRYPTO' ? 'مرورگر از رمزنگاری پشتیبانی نمی‌کند (صفحه باید از HTTPS یا فایل محلی باز شود)' : 'خطای غیرمنتظره';
+
+    function startSession(u) {
+      loggedUser = { username: u.username, isAdmin: !!u.isAdmin, mustChange: !!u.mustChange };
+      localStorage.setItem(DB.current, JSON.stringify({ username: u.username, exp: Date.now() + SESSION_MS }));
+    }
+    function loadSession() {
+      try {
+        const s = JSON.parse(localStorage.getItem(DB.current));
+        if (!s || !s.username) return null;
+        if (s.exp && s.exp < Date.now()) { localStorage.removeItem(DB.current); return null; }
+        const u = getUsers().find(x => x.username === s.username);          // نقش همیشه از جدول کاربران خوانده می‌شود، نه از نشست
+        if (!u || getBanned().includes(u.username)) { localStorage.removeItem(DB.current); return null; }
+        if (!s.exp) localStorage.setItem(DB.current, JSON.stringify({ username: u.username, exp: Date.now() + SESSION_MS }));
+        return { username: u.username, isAdmin: !!u.isAdmin, mustChange: !!u.mustChange };
+      } catch (e) { localStorage.removeItem(DB.current); return null; }
+    }
+
+    async function requestRegister(username, password, confirmPw) {
+      username = (username || '').trim(); password = (password || '').trim(); confirmPw = (confirmPw || '').trim();
+      if (!username || !password) return 'نام کاربری و رمز عبور را وارد کنید';
+      if (!USERNAME_RE.test(username)) return 'نام کاربری باید ۳ تا ۳۲ حرف، عدد یا _ . - باشد';
+      const pe = validateNewPassword(password, username); if (pe) return pe;
+      if (password !== confirmPw) return 'تکرار رمز عبور یکسان نیست';
+      const low = username.toLowerCase();
+      if (getBanned().some(b => b.toLowerCase() === low)) return 'این نام کاربری مسدود است';
+      if (getUsers().some(u => u.username.toLowerCase() === low)) return 'این نام کاربری قبلاً ثبت شده است';
+      const p = getPending();
+      if (p.some(x => x.username.toLowerCase() === low)) return 'درخواست قبلی برای این نام کاربری در انتظار تأیید است';
+      let cred; try { cred = await makeCred(password); } catch (e) { return cryptoErr(e); }
+      p.push({ username, ...cred, requestDate: new Date().toLocaleString('fa-IR') });
+      savePending(p);
+      return '✅ درخواست ارسال شد؛ پس از تأیید مدیر می‌توانید وارد شوید';
+    }
+    async function login(username, password) {
+      username = (username || '').trim(); password = (password || '').trim();
+      if (!username || !password) return 'نام کاربری و رمز عبور را وارد کنید';
+      const key = username.toLowerCase();
+      const wait = Math.max(guardLeft(key), guardLeft('*'));
+      if (wait) return lockMsg(wait);
+      let ok = false, u;
+      try {
+        const all = getUsers();
+        u = all.find(x => x.username === username);
+        if (!u) { const m = all.filter(x => x.username.toLowerCase() === key); if (m.length === 1) u = m[0]; }   // بزرگی/کوچکی حروف مهم نباشد
+        ok = await checkPassword(u, password);
+      }
+      catch (e) { return cryptoErr(e); }
+      if (!ok) {
+        guardFail(key, 5); guardFail('*', 12);
+        const w = Math.max(guardLeft(key), guardLeft('*'));
+        return w ? lockMsg(w) : 'نام کاربری یا رمز عبور اشتباه است';
+      }
+      if (getBanned().includes(u.username)) return 'حساب شما مسدود شده است';
+      guardClear(key); guardClear('*');
+      if (!u.hash) {                                                           // ارتقای حساب قدیمی به هش
+        try {
+          const users = getUsers(); const rec = users.find(x => x.username === u.username);
+          Object.assign(rec, await makeCred(password)); delete rec.password; saveUsers(users); u = rec;
+        } catch (e) { /* اگر نشد، دفعهٔ بعد */ }
+      }
+      startSession(u);
+      return 'success';
+    }
+    async function changePassword(cur, n1, n2) {
+      cur = (cur || '').trim(); n1 = (n1 || '').trim(); n2 = (n2 || '').trim();
+      if (!loggedUser) return 'ابتدا وارد شوید';
+      if (!cur || !n1) return 'همهٔ فیلدها را پر کنید';
+      if (n1 !== n2) return 'تکرار رمز عبور جدید یکسان نیست';
+      const pe = validateNewPassword(n1, loggedUser.username); if (pe) return pe;
+      const key = loggedUser.username.toLowerCase();
+      const wait = guardLeft(key); if (wait) return lockMsg(wait);
+      const users = getUsers(); const u = users.find(x => x.username === loggedUser.username);
+      if (!u) return 'حساب یافت نشد';
+      try {
+        if (!(await checkPassword(u, cur))) { guardFail(key, 5); const w = guardLeft(key); return w ? lockMsg(w) : 'رمز عبور فعلی اشتباه است'; }
+        if (await checkPassword(u, n1)) return 'رمز جدید باید با رمز فعلی متفاوت باشد';
+        Object.assign(u, await makeCred(n1));
+      } catch (e) { return cryptoErr(e); }
+      delete u.password; delete u.mustChange;
+      saveUsers(users); guardClear(key);
+      loggedUser.mustChange = false;
+      return 'success';
+    }
+    function logout(msg) {
+      loggedUser = null;
+      localStorage.removeItem(DB.current);
+      updateUI();
+      showToast(typeof msg === 'string' ? msg : "خارج شدید");
+    }
+    // انقضای نشست و خروج هم‌زمان از چند تب
+    setInterval(() => {
+      if (!loggedUser) return;
+      try { const s = JSON.parse(localStorage.getItem(DB.current)); if (!s || (s.exp && s.exp < Date.now())) logout('نشست شما منقضی شد'); } catch (e) { logout(); }
+    }, 30000);
+    window.addEventListener('storage', e => { if (e.key === DB.current && !e.newValue && loggedUser) { loggedUser = null; updateUI(); } });
+
+    // تبدیل رمزهای متنیِ قدیمی (کاربران و درخواست‌های در انتظار) به هش
+    async function migrateAccounts() {
+      try {
+        const users = getUsers(); let ch = false;
+        for (const u of users) if (typeof u.password === 'string') {
+          const wasDefault = u.username === MAIN_ADMIN && u.password === 'm1212';
+          Object.assign(u, await makeCred(u.password)); delete u.password;
+          if (wasDefault) u.mustChange = true;                                   // رمز پیش‌فرض باید عوض شود
+          ch = true;
+        }
+        if (ch) saveUsers(users);
+        const pend = getPending(); ch = false;
+        for (const p of pend) if (typeof p.password === 'string') { Object.assign(p, await makeCred(p.password)); delete p.password; ch = true; }
+        if (ch) savePending(pend);
+      } catch (e) { console.warn('migrate', e); }
+    }
+
+    // ====== UI ======
+    function updateUI() {
+      if (loggedUser) {
+        if (loggedUser.isAdmin) {
+          document.getElementById('adminPanel').style.display = 'block';
+          document.getElementById('userQuestionsSection').style.display = 'none';
+          renderPendingRequests();
+          renderAdminQuestions();
+          renderUsersTable();
+          renderUsersAnswersList();
+          renderPagingManager();
+        } else {
+          document.getElementById('adminPanel').style.display = 'none';
+          document.getElementById('userQuestionsSection').style.display = 'block';
+          userCurrentPage = 1;
+          renderUserQuestions();
+        }
+      } else {
+        document.getElementById('adminPanel').style.display = 'none';
+        document.getElementById('userQuestionsSection').style.display = 'none';
+      }
+      showView('home');
+    }
+
+    function renderPendingRequests() {
+      const pending = getPending();
+      const container = document.getElementById('pendingRequestsList');
+      renderNav();
+      if (!pending.length) { container.innerHTML = '<div class="badge">درخواستی نیست</div>'; return; }
+      container.innerHTML = '';
+      pending.forEach(p => {
+        const div = document.createElement('div');
+        div.className = 'flex-row';
+        div.style.justifyContent = 'space-between';
+        div.style.marginBottom = '10px';
+        div.innerHTML = `<span>👤 ${escapeHtml(p.username)} - ${p.requestDate}</span>
+          <div><button class="btn-success approve-req" data-user="${escapeHtml(p.username)}">✅ تایید</button>
+          <button class="btn-danger reject-req" data-user="${escapeHtml(p.username)}">❌ رد</button></div>`;
+        container.appendChild(div);
+      });
+      document.querySelectorAll('.approve-req').forEach(b => b.onclick = () => {
+        approveUser(b.dataset.user);
+        renderPendingRequests();
+        showToast("کاربر تایید شد");
+        renderUsersTable();
+        renderUsersAnswersList();
+      });
+      document.querySelectorAll('.reject-req').forEach(b => b.onclick = () => {
+        rejectUser(b.dataset.user);
+        renderPendingRequests();
+        showToast("رد شد");
+      });
+    }
+
+    // ============================================================
+    // ====== نوار ناوبری و نمایش بخش‌ها ======
+    // ============================================================
+    const ICONS = {
+      home: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
+      login: '<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/>',
+      form: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/>',
+      users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2.2.6 3.5 2.4 3.5 5"/>',
+      questions: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7"/><path d="M12 17h.01"/>',
+      answers: '<path d="M5 21V11M12 21V4M19 21v-8"/>',
+      data: '<ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+      settings: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>'
+    };
+    let currentView = 'home';
+    let currentSub = 'design';                       // تب پیش‌فرض بخش سوالات: طرح
+    const SUBS = [{ s: 'answers', t: 'پاسخ‌ها' }, { s: 'changes', t: 'تغییرات' }, { s: 'design', t: 'طرح', cta: true }];
+
+    // آیتم‌های نوار بر اساس نقش: مهمان / کاربر ساده / ادمین
+    function navItems() {
+      if (!loggedUser) return [
+        { v: 'home', t: 'خانه' }, { v: 'login', t: 'ورود' }, { v: 'settings', t: 'تنظیمات', cta: true }
+      ];
+      if (loggedUser.isAdmin) return [
+        { v: 'home', t: 'خانه' },
+        { v: 'users', t: 'کاربران', badge: getPending().length },
+        { v: 'questions', t: 'سوالات' },
+        { v: 'data', t: 'پشتیبان‌گیری' },
+        { v: 'settings', t: 'تنظیمات', cta: true }
+      ];
+      return [
+        { v: 'home', t: 'خانه' }, { v: 'form', t: 'پرسش‌نامه' }, { v: 'settings', t: 'تنظیمات', cta: true }
+      ];
+    }
+
+    function renderNav() {
+      const nav = document.getElementById('navPill');
+      if (!nav) return;
+      nav.innerHTML = navItems().map(i =>
+        `<button type="button" class="nav-item${i.cta ? ' cta' : ''}${i.v === currentView ? ' active' : ''}" data-nav="${i.v}">` +
+        `<span class="ni"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[i.v] || ''}</svg></span>` +
+        `<span class="nl">${i.t}</span>${i.badge ? `<span class="nav-badge">${i.badge}</span>` : ''}</button>`
+      ).join('');
+
+      // دکمهٔ کنار «View Information Form»: Login یا نام حساب
+      const label = document.getElementById('heroAuthLabel'), dot = document.getElementById('heroAuthDot');
+      if (label) label.textContent = loggedUser ? loggedUser.username : 'Login';
+      if (dot) dot.style.display = loggedUser ? 'inline-block' : 'none';
+
+      // وضعیت حساب در تنظیمات
+      const acc = document.getElementById('settingsAccount');
+      if (acc) acc.textContent = loggedUser ? ('👤 ' + loggedUser.username + (loggedUser.isAdmin ? ' (مدیر)' : '')) : 'وارد حساب نشده‌اید';
+      const pws = document.getElementById('pwSection'); if (pws) pws.style.display = loggedUser ? 'block' : 'none';
+      const pwu = document.getElementById('pwUser'); if (pwu) pwu.value = loggedUser ? loggedUser.username : '';
+      const lo = document.getElementById('settingsLogoutBtn'), li = document.getElementById('settingsLoginBtn');
+      if (lo) lo.style.display = loggedUser ? 'inline-block' : 'none';
+      if (li) li.style.display = loggedUser ? 'none' : 'inline-block';
+    }
+
+    function showView(v) {
+      if (loggedUser && loggedUser.mustChange) { v = 'settings'; setTimeout(() => { const m = document.getElementById('pwMsg'); if (m && !m.textContent) { m.textContent = 'برای ادامه باید رمز عبور پیش‌فرض را تغییر دهید'; m.className = 'auth-msg err'; } }, 0); }
+      if (!navItems().some(i => i.v === v)) v = 'home';
+      currentView = v;
+      document.querySelectorAll('[data-view]').forEach(el => {
+        const on = el.dataset.view === v && (!el.dataset.sub || v !== 'questions' || el.dataset.sub === currentSub);
+        el.classList.toggle('view-hidden', !on);
+        if (on) { el.classList.remove('view-enter'); void el.offsetWidth; el.classList.add('view-enter'); }
+      });
+      renderNav();
+      renderSubNav();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    // نوار دوم زیر نوار اصلی (فقط در بخش سوالات، فقط برای مدیر)
+    function renderSubNav() {
+      const bar = document.getElementById('subPill');
+      const show = !!(loggedUser && loggedUser.isAdmin && currentView === 'questions');
+      document.body.classList.toggle('has-subnav', show);
+      if (!bar) return;
+      bar.style.display = show ? 'flex' : 'none';
+      if (!show) return;
+      bar.innerHTML = SUBS.map(x => `<button type="button" role="tab" class="sub-item${x.cta ? ' cta' : ''}${x.s === currentSub ? ' active' : ''}" data-sub="${x.s}" aria-selected="${x.s === currentSub}">${x.t}</button>`).join('');
+    }
+    document.getElementById('subPill').addEventListener('click', e => {
+      const b = e.target.closest('[data-sub]');
+      if (b) { currentSub = b.dataset.sub; showView('questions'); }
+    });
+
+    document.getElementById('navPill').addEventListener('click', e => {
+      const b = e.target.closest('[data-nav]');
+      if (b) { if (b.dataset.nav === 'questions') currentSub = 'design'; showView(b.dataset.nav); }
+    });
+    document.getElementById('heroViewBtn').onclick = () => {
+      if (!loggedUser) { showToast('برای مشاهده ابتدا وارد حساب خود شوید', false); showView('login'); return; }
+      if (loggedUser.isAdmin) { currentSub = 'answers'; showView('questions'); } else showView('form');
+    };
+    document.getElementById('heroAuthBtn').onclick = () => showView(loggedUser ? 'settings' : 'login');
+    document.getElementById('settingsLoginBtn').onclick = () => showView('login');
+    document.getElementById('settingsLogoutBtn').onclick = logout;
+
+    // ============================================================
+    // ====== زبان برنامه (فارسی / English) — فقط متن‌های رابط ======
+    // سوال‌ها، گزینه‌ها، نام‌ها و پاسخ‌هایی که کاربران وارد می‌کنند ترجمه نمی‌شوند
+    // ============================================================
+    let lang = 'fa';
+    const FA_TITLE = document.title;
+    const normFa = s => String(s).replace(/[‌‍]/g, '').replace(/\s+/g, ' ').trim();
+
+    const EN_DICT = {
+      'کپس‌لاک روشن است': 'Caps Lock is on',
+      'طرح': 'Layout', 'تغییرات': 'Changes', 'بخش‌های سوالات': 'Question sections',
+      'از سوال': 'From question', 'تا سوال': 'To question', 'در صفحه': 'On page', 'اعمال': 'Apply',
+      'چند سوال را یکجا در یک صفحه قرار دهید': 'Place several questions on one page at once',
+      'بازنشانی (همه در صفحه ۱)': 'Reset (all on page 1)', 'صفحه': 'Page',
+      'هر سه عدد را وارد کنید': 'Enter all three numbers', 'در حال ساخت فایل...': 'Preparing file…', 'خطا در ساخت فایل': 'Failed to create the file',
+      'ورود به حساب': 'Sign in to your account', 'برای ادامه نام کاربری و رمز عبور خود را وارد کنید': 'Enter your username and password to continue',
+      'تکرار رمز عبور': 'Confirm password', 'حساب ندارید؟': "Don't have an account?", 'حساب دارید؟': 'Already have an account?',
+      'ارسال درخواست': 'Send request', 'درخواست ثبت‌نام': 'Request registration',
+      'نام کاربری و رمز دلخواه را بنویسید؛ پس از تأیید مدیر می‌توانید وارد شوید': 'Choose a username and password; you can sign in once an admin approves you',
+      'نام کاربری ۳ تا ۳۲ حرف، عدد یا _ . - ؛ رمز عبور حداقل ۸ کاراکتر': 'Username: 3–32 letters, digits or _ . -  ·  Password: at least 8 characters',
+      'نمایش رمز': 'Show password', 'تغییر رمز عبور': 'Change password', 'رمز عبور فعلی': 'Current password',
+      'رمز عبور جدید (حداقل ۸ کاراکتر)': 'New password (min. 8 characters)', 'تکرار رمز عبور جدید': 'Confirm new password',
+      'رمز عبور با موفقیت تغییر کرد': 'Password changed successfully',
+      'برای ادامه باید رمز عبور پیش‌فرض را تغییر دهید': 'You must change the default password to continue',
+      'نام کاربری و رمز عبور را وارد کنید': 'Enter your username and password',
+      'نام کاربری باید ۳ تا ۳۲ حرف، عدد یا _ . - باشد': 'Username must be 3–32 letters, digits or _ . -',
+      'رمز عبور باید حداقل ۸ کاراکتر باشد': 'Password must be at least 8 characters', 'رمز عبور بیش از حد طولانی است': 'Password is too long',
+      'رمز عبور نباید با نام کاربری یکسان باشد': 'Password must not equal the username', 'رمز عبور بسیار ساده است': 'Password is too simple',
+      'تکرار رمز عبور یکسان نیست': 'Passwords do not match', 'این نام کاربری مسدود است': 'This username is blocked',
+      'این نام کاربری قبلاً ثبت شده است': 'This username is already registered',
+      'درخواست قبلی برای این نام کاربری در انتظار تأیید است': 'A request for this username is already pending',
+      '✅ درخواست ارسال شد؛ پس از تأیید مدیر می‌توانید وارد شوید': '✅ Request sent; you can sign in once an admin approves it',
+      'نام کاربری یا رمز عبور اشتباه است': 'Wrong username or password', 'حساب شما مسدود شده است': 'Your account is blocked',
+      'همهٔ فیلدها را پر کنید': 'Fill in all fields', 'تکرار رمز عبور جدید یکسان نیست': 'New passwords do not match',
+      'رمز عبور فعلی اشتباه است': 'Current password is wrong', 'رمز جدید باید با رمز فعلی متفاوت باشد': 'New password must differ from the current one',
+      'حساب یافت نشد': 'Account not found', 'ابتدا وارد شوید': 'Please log in first', 'نشست شما منقضی شد': 'Your session has expired',
+      'مرورگر از رمزنگاری پشتیبانی نمی‌کند (صفحه باید از HTTPS یا فایل محلی باز شود)': 'Browser has no crypto support (open the page via HTTPS or as a local file)',
+      'خطای غیرمنتظره': 'Unexpected error',
+      // --- عنوان‌ها و بخش‌ها ---
+      'سامانه پیشرفته': 'Advanced', 'پرسش و پاسخ': 'Q&A System',
+      'سیستم پرسش و پاسخ پیشرفته': 'Advanced Q&A system', 'در حال آماده‌سازی': 'Preparing',
+      'تنظیمات': 'Settings', 'تم برنامه': 'App theme', 'زبان': 'Language', 'حساب کاربری': 'Account',
+      'تم‌های تیره': 'Dark themes', 'تم‌های روشن': 'Light themes',
+      'ورود / درخواست ثبت‌نام': 'Login / Registration request',
+      'تایید درخواست‌های ثبت‌نام': 'Approve registration requests',
+      'مدیریت کاربران': 'User management', 'ایجاد سوال جدید': 'Create new question',
+      'لیست سوالات (ترتیب + حذف + ویرایش)': 'Questions list (order + delete + edit)',
+      'مدیریت صفحه‌بندی سوالات': 'Question pagination',
+      'پشتیبان‌گیری و انتقال داده': 'Backup & data transfer',
+      'مشاهده پاسخ‌های کاربران': 'User answers', 'لیست کاربران': 'Users list',
+      'جستجوی سریع بر اساس نام ثبت': 'Quick search by submission name',
+      'پرسش‌نامه (صفحه': 'Questionnaire (Page', 'از': 'of',
+      // --- منو ---
+      'خانه': 'Home', 'ورود': 'Login', 'کاربران': 'Users', 'سوالات': 'Questions', 'پاسخ‌ها': 'Answers',
+      'پشتیبان‌گیری': 'Backup', 'پرسش‌نامه': 'Questionnaire', 'ناوبری': 'Navigation',
+      'خروج': 'Logout', 'خروج از حساب': 'Log out', 'وارد حساب نشده‌اید': 'You are not logged in',
+      // --- فرم‌ها و دکمه‌ها ---
+      'نام کاربری': 'Username', 'رمز عبور': 'Password', 'درخواست ثبت‌نام': 'Request registration',
+      'جستجو...': 'Search...', 'عملیات': 'Actions', 'نقش': 'Role', 'وضعیت': 'Status', 'کاربر': 'User',
+      'مجوز انتخاب گزینه:': 'Option selection mode:', 'تک گزینه': 'Single choice', 'چند گزینه': 'Multiple choice',
+      'نوع پاسخ:': 'Answer type:', 'تاریخ': 'Date', 'تصویر': 'Image', 'تشریحی': 'Descriptive',
+      'انتخاب گزینه': 'Choice', 'گزینه‌ای': 'Choice', 'نوع اهمیت پاسخ:': 'Answer importance:',
+      'اجباری': 'Required', 'غیر اجباری': 'Optional', 'اختیاری': 'Optional',
+      'متن سوال...': 'Question text...', 'شماره ترتیب سوال:': 'Question order number:',
+      '(عدد 1 = ابتدا، آخرین شماره = انتها)': '(1 = first, last number = end)',
+      'گزینه‌ها:': 'Options:', 'گزینه‌ها': 'Options', 'متن گزینه جدید': 'New option text', 'گزینه جدید': 'New option',
+      'افزودن': 'Add', 'افزودن تصویر به سوال': 'Add image to question', 'تصویر سوال': 'Question image',
+      'کلیک یا کشیدن تصویر': 'Click or drag an image', 'کلیک برای آپلود': 'Click to upload',
+      'سوال وابسته (شرطی)': 'Dependent (conditional) question', 'سوال وابسته': 'Dependent question',
+      '-- سوال والد را انتخاب کنید --': '-- Select parent question --',
+      '-- انتخاب سوال والد --': '-- Select parent question --', '-- سوال والد --': '-- Parent question --',
+      'پاسخ محرک (مثلاً بله)': 'Trigger answer (e.g. Yes)', 'پاسخ محرک': 'Trigger answer',
+      'این سوال فقط وقتی نمایش داده می‌شود که در سوال والد، پاسخ واردشده انتخاب شده باشد.': 'This question is shown only when the entered answer is selected in the parent question.',
+      'ایجاد سوال': 'Create question', 'شرطی': 'Conditional', 'تک': 'Single', 'چند': 'Multi',
+      'شماره صفحه از ۱ شروع و متوالی باشد.': 'Page numbers must start from 1 and be consecutive.',
+      'ذخیره صفحه‌بندی': 'Save pagination', 'بازنشانی': 'Reset',
+      'خروجی گرفتن از همه داده‌ها': 'Export all data', 'وارد کردن داده از فایل': 'Import data from file',
+      'ادغام با داده‌های موجود': 'Merge with existing data',
+      'نام ثبت را تایپ کنید...': 'Type the submission name...', 'پاک کردن': 'Clear',
+      'صفحه قبل': 'Previous page', 'صفحه بعد': 'Next page', 'مرور و تایید نهایی': 'Review & final confirm',
+      'پاسخ تشریحی...': 'Descriptive answer...', 'مثلاً پروژه فروردین': 'e.g. April project',
+      'ویرایش سوال': 'Edit question', 'نوع انتخاب:': 'Selection type:', 'اهمیت:': 'Importance:',
+      'ذخیره': 'Save', 'لغو': 'Cancel', 'حذف': 'Delete', 'ویرایش': 'Edit', 'بستن': 'Close', 'بازگشت': 'Back',
+      'حذف تصویر': 'Remove image', 'تایید': 'Approve', 'رد': 'Reject', 'تایید نهایی': 'Final confirm',
+      // --- کاربران ---
+      'ادمین': 'Admin', 'بن': 'Ban', 'فعال': 'Active', 'رفع بن': 'Unban',
+      'حذف ادمین': 'Remove admin', 'اعطای ادمین': 'Make admin',
+      // --- پاسخ‌ها ---
+      'ویرایش نام': 'Edit name', 'مشاهده جزئیات': 'View details', 'حذف کل ثبت': 'Delete entire submission',
+      'ویرایش پاسخ': 'Edit answer', 'سوال:': 'Question:', 'پاسخ:': 'Answer:', 'کاربر:': 'User:',
+      'پاسخ شما:': 'Your answer:', 'پاسخ داده نشده': 'Not answered', 'مرور پاسخ‌ها': 'Review answers',
+      'نام این ثبت (دلخواه):': 'Name of this submission (optional):', 'نام جدید:': 'New name:',
+      'نتیجه‌ای یافت نشد': 'No results found', 'پاسخی ثبت نشده': 'No answers recorded',
+      'سوالی در این صفحه نیست': 'No questions on this page', 'سوالی وجود ندارد': 'No questions',
+      'هیچ سوالی نیست': 'No questions yet', 'درخواستی نیست': 'No requests',
+      'تصویر آپلود شده': 'Uploaded image', '[تصویر آپلود شده]': '[Uploaded image]',
+      // --- گزارش PDF / Excel ---
+      'گزارش پاسخ‌ها': 'Answers report', 'نام ثبت:': 'Submission name:', 'تاریخ:': 'Date:',
+      'پیش‌نمایش PDF': 'PDF preview', 'چاپ / PDF': 'Print / PDF', 'شماره': 'No.', 'سوال': 'Question', 'پاسخ': 'Answer',
+      'تولید شده توسط سامانه پرسش و پاسخ |': 'Generated by the Q&A system |',
+      // --- پیام‌ها ---
+      'برای مشاهده ابتدا وارد حساب خود شوید': 'Please log in first to view',
+      'نام کاربری و رمز الزامی': 'Username and password are required', 'مسدود': 'Blocked', 'تکراری': 'Duplicate',
+      'درخواست قبلی': 'Previous request exists', 'درخواست ارسال شد': 'Request sent', 'حساب بن شده': 'Account is banned',
+      'نام کاربری یا رمز اشتباه': 'Wrong username or password', 'خارج شدید': 'Logged out',
+      'کاربر تایید شد': 'User approved', 'رد شد': 'Rejected', 'ذخیره شد': 'Saved', 'بازنشانی شد': 'Reset done',
+      'پاسخی برای این ثبت وجود ندارد!': 'No answers exist for this submission!',
+      'صفحه ۱ نباید خالی باشد.': 'Page 1 must not be empty.',
+      'متن سوال الزامی': 'Question text is required', 'حداقل دو گزینه نیاز است': 'At least two options are required',
+      'حذف سوال؟': 'Delete question?', 'سوال حذف شد': 'Question deleted', 'سوال ویرایش شد': 'Question edited',
+      'ادمین اصلی بن نمی‌شود': 'The main admin cannot be banned', 'ادمین اصلی حذف نمی‌شود': 'The main admin cannot be deleted',
+      'نقش ادمین اصلی تغییر نمی‌کند': "The main admin's role cannot be changed",
+      'حذف این پاسخ؟': 'Delete this answer?', 'پاسخ حذف شد': 'Answer deleted',
+      'حذف کامل این ثبت؟': 'Delete this entire submission?', 'کل ثبت حذف شد': 'Entire submission deleted',
+      'پاسخ ویرایش شد': 'Answer edited', 'نام ثبت به‌روز شد': 'Submission name updated',
+      'فرمت فایل نامعتبر است!': 'Invalid file format!',
+      'این عمل تمام داده‌های فعلی را با داده‌های فایل جایگزین می‌کند. ادامه می‌دهید؟': 'This will replace all current data with the file data. Continue?',
+      'داده‌های جدید به داده‌های موجود اضافه می‌شوند. آیا ادامه می‌دهید؟': 'New data will be added to the existing data. Continue?',
+      // --- برچسب‌های «عنوان: مقدار» ---
+      'آخرین:': 'Latest:', 'زمان:': 'Time:', 'ثبت:': 'Submission:', 'جزئیات ثبت:': 'Submission details:',
+      'خطا در خواندن فایل:': 'Error reading file:',
+      'لطفا سوالات اجباری را تکمیل کنید:': 'Please complete the required questions:',
+      'درخواست‌ها:': 'Requests:', 'بن‌ها:': 'Bans:', 'شمارنده ثبت‌ها:': 'Submission counter:',
+      'زمان آخرین پاسخ:': 'Last answer time:', 'صفحه‌بندی:': 'Pagination:',
+      'کاربران:': 'Users:', 'سوالات:': 'Questions:', 'پاسخ‌ها:': 'Answers:',
+      // --- عنوان صفحهٔ مرورگر ---
+      'سیستم پرسش و پاسخ | سوالات شرطی و مدیریت پیشرفته': 'Q&A System | Conditional Questions & Advanced Management'
+    };
+    const EN_MAP = new Map(Object.entries(EN_DICT).map(([k, v]) => [normFa(k), v]));
+
+    // الگوهای پیام‌هایی که نام یا عدد داخلشان است
+    const EN_PATTERNS = [
+      [/^کاربر (.+) بن شد$/, (m) => `User ${m[1]} was banned`],
+      [/^بن (.+) برداشته شد$/, (m) => `Ban removed for ${m[1]}`],
+      [/^کاربر (.+) حذف شد$/, (m) => `User ${m[1]} was deleted`],
+      [/^نقش (.+) تغییر کرد$/, (m) => `Role of ${m[1]} changed`],
+      [/^حذف (.+)؟$/, (m) => `Delete ${m[1]}?`],
+      [/^فایل (Excel|PDF|Word) با نام "(.+)" دانلود شد$/, (m) => `${m[1]} file "${m[2]}" downloaded`],
+      [/^صفحه (\d+): سوال (.+) \((\d+) سوال\)$/, (m) => `Page ${m[1]}: questions ${m[2]} (${m[3]})`],
+      [/^صفحه (\d+)$/, (m) => `Page ${m[1]}`],
+      [/^سوال‌های (\d+) تا (\d+) در صفحه (\d+) قرار گرفتند$/, (m) => `Questions ${m[1]} to ${m[2]} placed on page ${m[3]}`],
+      [/^حداکثر شماره سوال (\d+) است$/, (m) => `The highest question number is ${m[1]}`],
+      [/^صفحات باید متوالی باشند\. صفحه (\d+) خالی است\.$/, (m) => `Pages must be consecutive. Page ${m[1]} is empty.`],
+      [/^سوال در موقعیت (\d+) ایجاد شد$/, (m) => `Question created at position ${m[1]}`],
+      [/^پاسخ‌ها با نام "(.+)" ثبت شد$/, (m) => `Answers submitted as "${m[1]}"`],
+      [/^صفحه (\d+) از (\d+)$/, (m) => `Page ${m[1]} of ${m[2]}`],
+      [/^(\d+) پاسخ$/, (m) => `${m[1]} answers`],
+      [/^خروجی با (\d+) آیتم ذخیره شد$/, (m) => `Export saved with ${m[1]} items`],
+      [/^(\d+) آیتم با موفقیت وارد شد$/, (m) => `${m[1]} items imported successfully`],
+      [/^(\d+) آیتم با موفقیت ادغام شد$/, (m) => `${m[1]} items merged successfully`],
+      [/^خوش آمدید (.+?)( \(مدیر\))?$/, (m) => `Welcome ${m[1]}${m[2] ? ' (Admin)' : ''}`],
+      [/^(.+) \(مدیر\)$/, (m) => `${m[1]} (Admin)`],
+      [/^تلاش‌های ناموفق زیاد بود\. (\d+) ثانیه دیگر دوباره تلاش کنید\.$/, (m) => `Too many failed attempts. Try again in ${m[1]} seconds.`]
+    ];
+    // متن ورودی قبل از تطبیق بدون نیم‌فاصله می‌شود؛ الگوها هم باید همان‌طور باشند
+    EN_PATTERNS.forEach(p => { p[0] = new RegExp(p[0].source.replace(/[\u200c\u200d]/g, ''), p[0].flags); });
+
+    const LEAD_RE = /^[\s\p{Extended_Pictographic}️‍]+/u;
+    const TRAIL_RE = /[\s\p{Extended_Pictographic}️‍]+$/u;
+
+    // ترجمهٔ یک متن؛ اگر در دیکشنری نبود همان متن برمی‌گردد (پس محتوای کاربر دست نمی‌خورد)
+    function trCore(core) {
+      const n = normFa(core);
+      if (!n) return core;
+      if (EN_MAP.has(n)) return EN_MAP.get(n);
+      for (const [re, fn] of EN_PATTERNS) { const m = n.match(re); if (m) return fn(m); }
+      const i = n.indexOf(':');
+      if (i > 0 && i < 40) {
+        const head = n.slice(0, i + 1);
+        if (EN_MAP.has(head)) {
+          const rest = n.slice(i + 1);
+          return EN_MAP.get(head) + (rest ? ' ' + trCore(rest.trim()) : '');
+        }
+      }
+      return core;
+    }
+    function tr(str) {
+      if (lang !== 'en' || typeof str !== 'string') return str;
+      const lead = (str.match(/^\s*/) || [''])[0], trail = (str.match(/\s*$/) || [''])[0];
+      const body = str.trim();
+      if (!body) return str;
+      const pre = (body.match(LEAD_RE) || [''])[0];
+      let core = body.slice(pre.length);
+      const suf = (core.match(TRAIL_RE) || [''])[0];
+      core = core.slice(0, core.length - suf.length);
+      const out = trCore(core);
+      return out === core ? str : lead + pre + out + suf + trail;
+    }
+    // پنجره‌های confirm / prompt هم ترجمه شوند
+    const confirm = m => window.confirm(tr(m));
+    const prompt = (m, d) => window.prompt(tr(m), d);
+
+    // ---- اعمال روی صفحه ----
+    const TR_ATTRS = ['placeholder', 'title', 'aria-label', 'label'];
+    const SKIP_TAGS = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, NOSCRIPT: 1 };
+    function skipped(node) {
+      const el = node.nodeType === 1 ? node : node.parentElement;
+      return !el || !!SKIP_TAGS[el.tagName] || !!el.closest('[translate="no"]');
+    }
+    function trNode(n) {
+      const cur = n.nodeValue;
+      if (n.__en !== undefined && cur === n.__en) return;
+      const out = tr(cur);
+      if (out !== cur) { n.__fa = cur; n.__en = out; n.nodeValue = out; } else { n.__fa = undefined; n.__en = undefined; }
+    }
+    function untrNode(n) { if (n.__en !== undefined && n.nodeValue === n.__en) n.nodeValue = n.__fa; n.__fa = n.__en = undefined; }
+    function trAttrs(el) {
+      TR_ATTRS.forEach(a => {
+        if (!el.hasAttribute || !el.hasAttribute(a)) return;
+        const cur = el.getAttribute(a), st = el.__attr || (el.__attr = {});
+        if (st[a] && st[a].en === cur) return;
+        const out = tr(cur);
+        if (out !== cur) { st[a] = { fa: cur, en: out }; el.setAttribute(a, out); } else delete st[a];
+      });
+    }
+    function untrAttrs(el) {
+      if (!el.__attr) return;
+      Object.keys(el.__attr).forEach(a => { if (el.getAttribute(a) === el.__attr[a].en) el.setAttribute(a, el.__attr[a].fa); });
+      el.__attr = null;
+    }
+    function walk(root, fnText, fnEl) {
+      if (root.nodeType === 3) { if (!skipped(root)) fnText(root); return; }
+      if (root.nodeType !== 1 || skipped(root)) return;
+      fnEl(root);
+      const w = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+      let n;
+      while ((n = w.nextNode())) {
+        if (n.nodeType === 3) { if (!skipped(n)) fnText(n); }
+        else if (!skipped(n)) fnEl(n);
+      }
+    }
+    const i18nObs = new MutationObserver(recs => {
+      if (lang !== 'en') return;
+      recs.forEach(r => {
+        if (r.type === 'childList') r.addedNodes.forEach(nd => walk(nd, trNode, trAttrs));
+        else if (r.type === 'characterData') { if (!skipped(r.target)) trNode(r.target); }
+        else if (r.type === 'attributes') { if (!skipped(r.target)) trAttrs(r.target); }
+      });
+      i18nObs.takeRecords();   // تغییراتی که خودمان ایجاد کردیم دوباره پردازش نشود
+    });
+    function setLang(l) {
+      lang = l === 'en' ? 'en' : 'fa';
+      try { localStorage.setItem('lang', lang); } catch (e) {}
+      const root = document.documentElement;
+      root.setAttribute('lang', lang);
+      root.setAttribute('dir', lang === 'en' ? 'ltr' : 'rtl');   // نوار و کل صفحه راست‌چین / چپ‌چین می‌شود
+      if (lang === 'en') walk(document.body, trNode, trAttrs); else walk(document.body, untrNode, untrAttrs);
+      document.title = lang === 'en' ? tr(FA_TITLE) : FA_TITLE;
+      i18nObs.takeRecords();
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+    }
+    i18nObs.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: TR_ATTRS });
+    document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+    let savedLang = 'fa'; try { savedLang = localStorage.getItem('lang') || 'fa'; } catch (e) {}
+    setLang(savedLang);
+
+    // ====== Event Listeners ======
+    // ====== فرم ورود (حالت ورود / درخواست ثبت‌نام) و تغییر رمز ======
+    let authMode = 'login', authBusy = false;
+    const $id = i => document.getElementById(i);
+    function setMsg(el, text, ok) { el.textContent = text || ''; el.className = 'auth-msg' + (text ? (ok ? ' ok' : ' err') : ''); }
+    function setAuthMode(m) {
+      authMode = m;
+      const reg = m === 'register';
+      $id('authTitle').textContent = reg ? 'درخواست ثبت‌نام' : 'ورود به حساب';
+      $id('authSub').textContent = reg ? 'نام کاربری و رمز دلخواه را بنویسید؛ پس از تأیید مدیر می‌توانید وارد شوید' : 'برای ادامه نام کاربری و رمز عبور خود را وارد کنید';
+      $id('confirmField').style.display = reg ? 'block' : 'none';
+      $id('authHint').style.display = reg ? 'block' : 'none';
+      $id('loginBtn').textContent = reg ? 'ارسال درخواست' : 'ورود';
+      $id('switchText').textContent = reg ? 'حساب دارید؟' : 'حساب ندارید؟';
+      $id('requestRegisterBtn').textContent = reg ? 'ورود' : 'درخواست ثبت‌نام';
+      $id('loginPassword').autocomplete = reg ? 'new-password' : 'current-password';
+      setMsg($id('authMessage'), '');
+    }
+    // هشدار روشن بودن Caps Lock زیر هر کادر رمز عبور
+    ['loginPassword', 'loginPassword2', 'pwCurrent', 'pwNew', 'pwNew2'].forEach(id => {
+      const inp = $id(id); if (!inp) return;
+      const w = document.createElement('div');
+      w.className = 'caps-warn'; w.hidden = true; w.setAttribute('role', 'status');
+      w.textContent = '⚠️ کپس‌لاک روشن است';
+      (inp.closest('.field-box') || inp).insertAdjacentElement('afterend', w);
+      const upd = e => { if (e.getModifierState) w.hidden = !e.getModifierState('CapsLock'); };
+      inp.addEventListener('keydown', upd); inp.addEventListener('keyup', upd);
+      inp.addEventListener('blur', () => { w.hidden = true; });
+    });
+    $id('requestRegisterBtn').onclick = () => setAuthMode(authMode === 'login' ? 'register' : 'login');
+    document.querySelectorAll('.eye').forEach(b => b.addEventListener('click', () => {
+      const inp = $id(b.dataset.for); const show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password'; b.classList.toggle('on', show);
+    }));
+    $id('authForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      if (authBusy) return;
+      authBusy = true; const btn = $id('loginBtn'); btn.disabled = true;
+      const msg = $id('authMessage');
+      try {
+        const u = $id('loginUsername').value, p = $id('loginPassword').value;
+        if (authMode === 'login') {
+          const res = await login(u, p);
+          if (res === 'success') { $id('loginPassword').value = ''; setMsg(msg, ''); updateUI(); }
+          else setMsg(msg, res, false);
+        } else {
+          const res = await requestRegister(u, p, $id('loginPassword2').value);
+          const ok = res.startsWith('✅');
+          if (ok) { $id('loginPassword').value = ''; $id('loginPassword2').value = ''; setAuthMode('login'); }
+          setMsg(msg, res, ok);
+        }
+      } finally { authBusy = false; btn.disabled = false; }
+    });
+
+    $id('pwForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const msg = $id('pwMsg'), btn = $id('pwBtn'); btn.disabled = true;
+      try {
+        const res = await changePassword($id('pwCurrent').value, $id('pwNew').value, $id('pwNew2').value);
+        if (res === 'success') {
+          ['pwCurrent', 'pwNew', 'pwNew2'].forEach(i => $id(i).value = '');
+          setMsg(msg, '');
+          showToast('رمز عبور با موفقیت تغییر کرد');
+          renderNav(); showView('settings');
+        } else setMsg(msg, res, false);
+      } finally { btn.disabled = false; }
+    });
+
+    document.getElementById('createQuestionBtn').onclick = () => {
+      const text = document.getElementById('questionText').value.trim();
+      if (!text) { showToast("متن سوال الزامی", false); return; }
+      const selectionType = document.querySelector('input[name="selectionType"]:checked').value;
+      const answerType = document.querySelector('input[name="answerType"]:checked').value;
+      const isRequired = document.querySelector('input[name="required"]:checked').value === 'required';
+      const position = parseInt(document.getElementById('questionPosition').value) || 1;
+      
+      let options = null;
+      if (answerType === 'choice') {
+        if (tempOptions.length < 2) { showToast("حداقل دو گزینه نیاز است", false); return; }
+        options = [...tempOptions];
+      }
+      const dependency = getDependencyFromForm();
+      const newQ = {
+        id: Date.now(),
+        text,
+        selectionType,
+        answerType,
+        isRequired,
+        options,
+        imageUrl: currentImageDataUrl,
+        dependency
+      };
+      
+      let questions = getQuestions();
+      questions = insertQuestionAtPosition(questions, newQ, position);
+      setQuestions(questions);
+      
+      let newMap = getQuestionPageMapping();
+      const insertIndex = Math.max(0, Math.min(position - 1, newMap.length));
+      newMap.splice(insertIndex, 0, 1);
+      setPaging(newMap);
+      
+      document.getElementById('questionText').value = '';
+      document.getElementById('questionPosition').value = questions.length;
+      tempOptions = [];
+      currentImageDataUrl = null;
+      renderOptionsBuilder();
+      document.getElementById('imageUploadArea').style.display = 'none';
+      document.getElementById('hasImageCheck').checked = false;
+      document.getElementById('hasDependencyCheck').checked = false;
+      document.getElementById('dependencyConfig').style.display = 'none';
+      document.getElementById('questionImagePreview').innerHTML = '';
+      renderAdminQuestions();
+      renderPagingManager();
+      showToast(`سوال در موقعیت ${position} ایجاد شد`);
+    };
+
+    document.getElementById('reviewAnswersBtn').onclick = showReviewModal;
+    
+    document.getElementById('addOptionBtn').onclick = () => {
+      const val = document.getElementById('newOptionInput').value.trim();
+      if (val) { tempOptions.push(val); document.getElementById('newOptionInput').value = ''; renderOptionsBuilder(); }
+    };
+    
+    document.getElementById('hasImageCheck').onchange = function(e) {
+      const area = document.getElementById('imageUploadArea');
+      if (this.checked) {
+        area.style.display = 'block';
+        setupImageUpload();
+      } else {
+        area.style.display = 'none';
+        document.getElementById('questionImagePreview').innerHTML = '';
+        currentImageDataUrl = null;
+      }
+    };
+    
+    document.getElementById('hasDependencyCheck').onchange = e => {
+      document.getElementById('dependencyConfig').style.display = e.target.checked ? 'block' : 'none';
+      if (e.target.checked) loadParentQuestionsForSelect();
+    };
+    
+    document.getElementById('searchUserBtn').onclick = () => renderUsersTable(document.getElementById('searchUserInput').value);
+    
+    document.getElementById('applyRangeBtn').onclick = () => {
+      applyPageRange(document.getElementById('rangeFrom').value, document.getElementById('rangeTo').value, document.getElementById('rangePage').value);
+    };
+    ['rangeFrom', 'rangeTo', 'rangePage'].forEach(id => document.getElementById(id).addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('applyRangeBtn').click(); }));
+    document.getElementById('resetPagingBtn').onclick = () => {
+      setPaging(new Array(getQuestions().length).fill(1));
+      renderAdminQuestions(); renderPagingManager();
+      if (loggedUser && !loggedUser.isAdmin) renderUserQuestions();
+      showToast("بازنشانی شد");
+    };
+
+    document.getElementById('prevPageBtn').onclick = () => { if (userCurrentPage > 1) { userCurrentPage--; renderUserQuestions(); } };
+    document.getElementById('nextPageBtn').onclick = () => { if (userCurrentPage < getTotalPages()) { userCurrentPage++; renderUserQuestions(); } };
+    
+    document.getElementById('submissionSearchInput').addEventListener('input', e => searchSubmissions(e.target.value));
+    document.getElementById('clearSearchBtn').onclick = () => { document.getElementById('submissionSearchInput').value = ''; searchSubmissions(''); };
+    
+    // ====== Event Listeners برای دکمه‌های PDF و Excel ======
+    document.getElementById('submissionSearchResults').addEventListener('click', e => {
+      if (e.target.classList.contains('edit-label-search')) changeSubmissionLabel(e.target.dataset.username, parseInt(e.target.dataset.submission), e.target.dataset.label);
+      else if (e.target.classList.contains('view-details-search')) viewSubmissionDetails(e.target.dataset.username, parseInt(e.target.dataset.submission));
+      else if (e.target.classList.contains('delete-submission-search')) deleteSubmission(e.target.dataset.username, parseInt(e.target.dataset.submission));
+      else if (e.target.classList.contains('pdf-btn')) {
+        generatePDF(e.target.dataset.username, parseInt(e.target.dataset.submission));
+      }
+      else if (e.target.classList.contains('excel-btn')) {
+        generateExcel(e.target.dataset.username, parseInt(e.target.dataset.submission));
+      }
+      else if (e.target.classList.contains('word-btn')) {
+        generateWord(e.target.dataset.username, parseInt(e.target.dataset.submission));
+      }
+    });
+    
+    document.getElementById('usersAnswersList').addEventListener('click', e => {
+      if (e.target.classList.contains('edit-label-btn')) changeSubmissionLabel(e.target.dataset.username, parseInt(e.target.dataset.submission), e.target.dataset.label);
+      else if (e.target.classList.contains('pdf-btn')) {
+        generatePDF(e.target.dataset.username, parseInt(e.target.dataset.submission));
+      }
+      else if (e.target.classList.contains('excel-btn')) {
+        generateExcel(e.target.dataset.username, parseInt(e.target.dataset.submission));
+      }
+      else if (e.target.classList.contains('word-btn')) {
+        generateWord(e.target.dataset.username, parseInt(e.target.dataset.submission));
+      }
+      else if (e.target.classList.contains('edit-answer-btn')) {
+        const item = e.target.closest('.answer-item');
+        const ans = getAnswers().find(a => a.username === item.dataset.username && a.submissionNumber === parseInt(item.dataset.submission) && a.questionId === parseInt(item.dataset.qid));
+        if (ans) openEditAnswerModal(ans);
+      } else if (e.target.classList.contains('delete-answer-btn')) {
+        const item = e.target.closest('.answer-item');
+        deleteAnswer(item.dataset.username, parseInt(item.dataset.submission), parseInt(item.dataset.qid));
+      }
+    });
+
+    // ====== توابع کمکی ======
+    function renderOptionsBuilder() {
+      const container = document.getElementById('optionsList');
+      container.innerHTML = '';
+      tempOptions.forEach((opt, idx) => {
+        const div = document.createElement('div');
+        div.className = 'flex-row';
+        div.style.justifyContent = 'space-between';
+        div.style.marginBottom = '8px';
+        div.innerHTML = `<span>${escapeHtml(opt)}</span><button class="btn-danger remove-opt" data-idx="${idx}">حذف</button>`;
+        container.appendChild(div);
+      });
+      document.querySelectorAll('.remove-opt').forEach(b => b.onclick = () => {
+        tempOptions.splice(parseInt(b.dataset.idx), 1);
+        renderOptionsBuilder();
+      });
+    }
+
+    // ============================================================
+    // ====== بخش Export / Import / Merge ======
+    // ============================================================
+
+    // تابع برای گرفتن همه داده‌ها از Local Storage
+    function getAllStorageData() {
+      const keys = [
+        'qa_users',
+        'qa_questions', 
+        'qa_answers',
+        'qa_pending',
+        'qa_banned',
+        'qa_submission_counter',
+        'qa_last_answer_time',
+        'qa_paging'
+      ];
+      
+      const data = {};
+      keys.forEach(key => {
+        const value = localStorage.getItem(key);
+        if (value) {
+          try {
+            data[key] = JSON.parse(value);
+          } catch(e) {
+            data[key] = value;
+          }
+        }
+      });
+      return data;
+    }
+
+    // تابع برای ذخیره همه داده‌ها در Local Storage
+    function restoreAllStorageData(data, merge = false) {
+      let successCount = 0;
+      let errorCount = 0;
+      
+      Object.keys(data).forEach(key => {
+        try {
+          if (merge) {
+            // اگر ادغام باشد، داده‌های موجود را با داده‌های جدید ترکیب می‌کنیم
+            const existing = localStorage.getItem(key);
+            if (existing) {
+              try {
+                const existingData = JSON.parse(existing);
+                const newData = data[key];
+                
+                // اگر هر دو آرایه باشند، آنها را ادغام می‌کنیم
+                if (Array.isArray(existingData) && Array.isArray(newData)) {
+                  // برای جلوگیری از تکراری شدن، از Map استفاده می‌کنیم
+                  const merged = [...existingData, ...newData];
+                  // حذف تکراری‌ها بر اساس id (اگر وجود داشته باشد)
+                  const unique = Array.from(
+                    new Map(merged.map(item => [item.id || JSON.stringify(item), item])).values()
+                  );
+                  localStorage.setItem(key, JSON.stringify(unique));
+                } else {
+                  // اگر آرایه نبود، داده جدید جایگزین می‌شود
+                  localStorage.setItem(key, JSON.stringify(newData));
+                }
+              } catch(e) {
+                localStorage.setItem(key, JSON.stringify(data[key]));
+              }
+            } else {
+              localStorage.setItem(key, JSON.stringify(data[key]));
+            }
+          } else {
+            // بازنشانی کامل
+            localStorage.setItem(key, JSON.stringify(data[key]));
+          }
+          successCount++;
+        } catch(e) {
+          errorCount++;
+          console.error(`خطا در ذخیره ${key}:`, e);
+        }
+      });
+      
+      return { successCount, errorCount };
+    }
+
+    // تابع Export
+    function exportAllData() {
+      const data = getAllStorageData();
+      
+      // اضافه کردن متادیتا
+      const exportPackage = {
+        version: '1.0',
+        exportDate: new Date().toISOString(),
+        exportedBy: loggedUser ? loggedUser.username : 'ناشناس',
+        data: data
+      };
+      
+      const jsonData = JSON.stringify(exportPackage, null, 2);
+      const blob = new Blob([jsonData], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `backup_qa_system_${new Date().toISOString().slice(0,10)}.json`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      
+      const totalItems = Object.values(data).reduce((sum, arr) => {
+        if (Array.isArray(arr)) return sum + arr.length;
+        if (typeof arr === 'object') return sum + Object.keys(arr).length;
+        return sum + 1;
+      }, 0);
+      
+      showToast(`✅ خروجی با ${totalItems} آیتم ذخیره شد`);
+      updateDataStatus();
+    }
+
+    // تابع Import (بازنشانی کامل)
+    function importData(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      
+      if (!confirm('⚠️ این عمل تمام داده‌های فعلی را با داده‌های فایل جایگزین می‌کند. ادامه می‌دهید؟')) {
+        event.target.value = '';
+        return;
+      }
+      
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          
+          // بررسی ساختار فایل
+          if (!imported.data || typeof imported.data !== 'object') {
+            throw new Error('فرمت فایل نامعتبر است!');
+          }
+          
+          const result = restoreAllStorageData(imported.data, false);
+          
+          // به‌روزرسانی UI
+          setTimeout(() => {
+            // بارگذاری مجدد داده‌ها
+            if (loggedUser) {
+              if (loggedUser.isAdmin) {
+                renderPendingRequests();
+                renderAdminQuestions();
+                renderUsersTable();
+                renderUsersAnswersList();
+                renderPagingManager();
+              } else {
+                renderUserQuestions();
+              }
+            }
+            showToast(`✅ ${result.successCount} آیتم با موفقیت وارد شد`);
+            updateDataStatus();
+          }, 500);
+          
+        } catch(error) {
+          showToast('❌ خطا در خواندن فایل: ' + error.message, false);
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    // تابع Merge (ادغام)
+    function mergeData() {
+      // ایجاد یک input مخفی برای انتخاب فایل
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = '.json';
+      input.onchange = function(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        
+        if (!confirm('⚠️ داده‌های جدید به داده‌های موجود اضافه می‌شوند. آیا ادامه می‌دهید؟')) {
+          return;
+        }
+        
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          try {
+            const imported = JSON.parse(e.target.result);
+            
+            if (!imported.data || typeof imported.data !== 'object') {
+              throw new Error('فرمت فایل نامعتبر است!');
+            }
+            
+            const result = restoreAllStorageData(imported.data, true);
+            
+            // به‌روزرسانی UI
+            setTimeout(() => {
+              if (loggedUser) {
+                if (loggedUser.isAdmin) {
+                  renderPendingRequests();
+                  renderAdminQuestions();
+                  renderUsersTable();
+                  renderUsersAnswersList();
+                  renderPagingManager();
+                } else {
+                  renderUserQuestions();
+                }
+              }
+              showToast(`✅ ${result.successCount} آیتم با موفقیت ادغام شد`);
+              updateDataStatus();
+            }, 500);
+            
+          } catch(error) {
+            showToast('❌ خطا در خواندن فایل: ' + error.message, false);
+          }
+        };
+        reader.readAsText(file);
+      };
+      input.click();
+    }
+
+    // به‌روزرسانی وضعیت داده‌ها
+    function updateDataStatus() {
+      const container = document.getElementById('dataStatus');
+      if (!container) return;
+      
+      const data = getAllStorageData();
+      let html = '<div style="display:flex; gap:15px; flex-wrap:wrap;">';
+      
+      const labels = {
+        'qa_users': '👤 کاربران',
+        'qa_questions': '📋 سوالات',
+        'qa_answers': '📝 پاسخ‌ها',
+        'qa_pending': '⏳ درخواست‌ها',
+        'qa_banned': '🚫 بن‌ها',
+        'qa_submission_counter': '🔢 شمارنده ثبت‌ها',
+        'qa_last_answer_time': '🕒 زمان آخرین پاسخ',
+        'qa_paging': '📄 صفحه‌بندی'
+      };
+      
+      Object.keys(data).forEach(key => {
+        const value = data[key];
+        let count = 0;
+        if (Array.isArray(value)) count = value.length;
+        else if (typeof value === 'object') count = Object.keys(value).length;
+        else count = 1;
+        
+        const label = labels[key] || key;
+        html += `<span class="badge">${label}: ${count}</span>`;
+      });
+      
+      html += '</div>';
+      container.innerHTML = html;
+    }
+
+    function setTheme(th) {
+      const themes = ['deepnavy','magicpurple','royalemerald','sunsetorange','flamingopink','iceblue','militaryolive','galaxywine','desertgold','seaturquoise','pinkmist','springbreeze','skyblue','ripepeach','gentlelavender','coolmint','warmcaramel','freshcoral','lemonyellow','cloudylilac'];
+      document.body.classList.remove(...themes.map(t => `theme-${t}`));
+      if (th) document.body.classList.add(`theme-${th}`);
+      localStorage.setItem('theme', th);
+      document.getElementById('themeSelect').value = th;
+      updateLoadingTheme();
+    }
+    
+    function updateLoadingTheme() {
+      const loadingOverlay = document.getElementById('loadingOverlay');
+      if (!loadingOverlay) return;
+      const computedStyle = getComputedStyle(document.body);
+      const accent = computedStyle.getPropertyValue('--accent').trim();
+      const accent2 = computedStyle.getPropertyValue('--accent2').trim();
+      const bg1 = computedStyle.getPropertyValue('--bg1').trim();
+      const bg2 = computedStyle.getPropertyValue('--bg2').trim();
+      const cardBg = computedStyle.getPropertyValue('--card-bg').trim();
+      const cardBorder = computedStyle.getPropertyValue('--card-border').trim();
+      
+      loadingOverlay.style.background = `radial-gradient(circle at 30% 20%, ${accent2}, transparent 40%), radial-gradient(circle at 70% 80%, ${accent}, transparent 35%), linear-gradient(135deg, ${bg1}, ${bg2})`;
+      
+      const loadingContent = loadingOverlay.querySelector('.loading-content');
+      if (loadingContent) {
+        loadingContent.style.background = cardBg;
+        loadingContent.style.borderColor = cardBorder;
+      }
+      
+      const loadingText = loadingOverlay.querySelector('.loading-text');
+      if (loadingText) {
+        loadingText.style.background = `linear-gradient(135deg, ${accent}, ${accent2})`;
+        loadingText.style.webkitBackgroundClip = 'text';
+        loadingText.style.backgroundClip = 'text';
+      }
+      
+      const progressFill = loadingOverlay.querySelector('.progress-fill');
+      if (progressFill) {
+        progressFill.style.background = `linear-gradient(90deg, ${accent}, ${accent2})`;
+        progressFill.style.boxShadow = `0 0 20px ${accent}`;
+      }
+      
+      const loadingMessage = loadingOverlay.querySelector('.loading-message');
+      if (loadingMessage) {
+        loadingMessage.style.color = computedStyle.getPropertyValue('--text-light').trim();
+      }
+    }
+
+    document.getElementById('themeSelect').onchange = e => setTheme(e.target.value);
+    if (localStorage.getItem('theme')) setTheme(localStorage.getItem('theme'));
+
+    function createBubbles() {
+      const container = document.getElementById('bubbleContainer');
+      if (!container) return;
+      
+      for (let i = 0; i < 25; i++) {
+        const bubble = document.createElement('div');
+        bubble.classList.add('bubble');
+        
+        const size = Math.random() * 80 + 20;
+        bubble.style.width = size + 'px';
+        bubble.style.height = size + 'px';
+        bubble.style.left = Math.random() * 100 + '%';
+        bubble.style.bottom = '-10%';
+        
+        const duration = Math.random() * 20 + 15;
+        bubble.style.animationDuration = duration + 's';
+        const delay = Math.random() * 20;
+        bubble.style.animationDelay = delay + 's';
+        bubble.style.opacity = Math.random() * 0.3 + 0.1;
+        
+        container.appendChild(bubble);
+      }
+    }
+
+    function showMainContent() {
+      const loader = document.getElementById('loadingOverlay');
+      if (loader) {
+        loader.style.opacity = '0';
+        setTimeout(() => {
+          loader.style.display = 'none';
+          document.getElementById('mainContainer').style.display = 'block';
+          showView(currentView);
+          const savedTheme = localStorage.getItem('theme');
+          if (savedTheme) setTheme(savedTheme);
+        }, 400);
+      }
+    }
+
+    // ============================================================
+    // ====== اتصال دکمه‌های Export/Import ======
+    // ============================================================
+
+    // دکمه Export
+    const exportBtn = document.getElementById('exportAllDataBtn');
+    if (exportBtn) {
+      exportBtn.onclick = exportAllData;
+    }
+    
+    // دکمه Import
+    const importInput = document.getElementById('importFileInput');
+    if (importInput) {
+      importInput.onchange = importData;
+    }
+    
+    // دکمه Merge
+    const mergeBtn = document.getElementById('mergeDataBtn');
+    if (mergeBtn) {
+      mergeBtn.onclick = mergeData;
+    }
+
+    // ====== مقداردهی اولیه ======
+    if (!localStorage.getItem(DB.users)) localStorage.setItem(DB.users, JSON.stringify([{ username: MAIN_ADMIN, password: "m1212", isAdmin: true }]));
+    if (!localStorage.getItem(DB.questions)) localStorage.setItem(DB.questions, JSON.stringify([]));
+    if (!localStorage.getItem(DB.answers)) localStorage.setItem(DB.answers, JSON.stringify([]));
+    if (!localStorage.getItem(DB.banned)) localStorage.setItem(DB.banned, JSON.stringify([]));
+    if (!localStorage.getItem(DB.pending)) localStorage.setItem(DB.pending, JSON.stringify([]));
+    if (!localStorage.getItem(DB.submissionCounter)) localStorage.setItem(DB.submissionCounter, JSON.stringify({}));
+    if (!localStorage.getItem(DB.lastAnswerTime)) localStorage.setItem(DB.lastAnswerTime, JSON.stringify({}));
+    if (!localStorage.getItem(DB.paging)) localStorage.setItem(DB.paging, JSON.stringify([]));
+
+    createBubbles();
+    const authReady = migrateAccounts();
+    setTimeout(() => {
+      authReady.then(() => {
+        loggedUser = loadSession();
+        showMainContent();
+        updateUI();
+        updateDataStatus();
+      });
+    }, 3800);
+  })();
+</script>
+<script>
+/* ---------- نشانگر موس سفارشی ---------- */
+(function () {
+  if (matchMedia('(hover:none),(pointer:coarse),(max-width:768px)').matches) return;
+  var dot = document.getElementById('cursorDot'), ring = document.getElementById('cursorRing');
+  if (!dot || !ring) return;
+  document.documentElement.classList.add('has-custom-cursor');
+
+  var mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my, visible = false;
+  function show() { if (visible) return; visible = true; dot.style.opacity = '1'; ring.style.opacity = '1'; }
+  function hide() { if (!visible) return; visible = false; dot.style.opacity = '0'; ring.style.opacity = '0'; }
+
+  document.addEventListener('mousemove', function (e) {
+    mx = e.clientX; my = e.clientY; show();
+    dot.style.transform = 'translate(' + mx + 'px,' + my + 'px) translate(-50%,-50%)';
+    kick();
+  }, { passive: true });
+  document.documentElement.addEventListener('mouseleave', hide);
+  document.documentElement.addEventListener('mouseenter', show);
+  document.addEventListener('visibilitychange', function () { if (document.hidden) hide(); });
+
+  var running = false;
+  function anim() {
+    rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
+    ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px) translate(-50%,-50%)';
+    if (Math.abs(mx - rx) > 0.15 || Math.abs(my - ry) > 0.15) requestAnimationFrame(anim); else running = false;
+  }
+  function kick() { if (!running) { running = true; requestAnimationFrame(anim); } }
+
+  var CLICK = 'a,button,select,label,summary,input[type="radio"],input[type="checkbox"],input[type="file"],input[type="date"],.option-item,.drop-zone,.user-image-zone,.user-accordion-header,.pdf-btn,.excel-btn,[onclick]';
+  var TEXT = 'input:not([type="radio"]):not([type="checkbox"]):not([type="file"]):not([type="date"]):not([type="button"]),textarea';
+  function mode(t) {
+    if (!t || !t.closest) { ring.classList.remove('hover', 'text'); return; }
+    var isText = !!t.closest(TEXT);
+    ring.classList.toggle('text', isText);
+    ring.classList.toggle('hover', !isText && !!t.closest(CLICK));
+  }
+  document.addEventListener('mouseover', function (e) { mode(e.target); });
+  document.addEventListener('mousedown', function () { ring.classList.add('down'); });
+  document.addEventListener('mouseup', function () { ring.classList.remove('down'); });
+})();
+</script>
+</body>
+</html>
